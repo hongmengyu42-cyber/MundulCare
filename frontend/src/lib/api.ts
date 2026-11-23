@@ -76,6 +76,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 30000,
 });
 
 // Attach JWT Bearer token to every request if present
@@ -352,7 +353,9 @@ export const auditLogApi = {
 // 8. System Settings API (maintenance mode)
 export const settingsApi = {
   getMaintenanceStatus: async (): Promise<ApiResponse<MaintenanceStatus>> => {
-    const res = await api.get<ApiResponse<MaintenanceStatus>>('/settings/maintenance');
+    const res = await api.get<ApiResponse<MaintenanceStatus>>('/settings/maintenance', {
+      timeout: 5000,
+    });
     return res.data;
   },
 

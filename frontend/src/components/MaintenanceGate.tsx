@@ -7,16 +7,27 @@ import { settingsApi } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 
 const RECHECK_INTERVAL_MS = 60000;
+const STORAGE_MAINTENANCE_KEY = 'mundulcare_maintenance_status';
 
 // Login/account-recovery routes must stay reachable during maintenance -
 // otherwise an admin has no way to sign in and turn maintenance mode back off.
 const ALWAYS_ALLOWED_PATHS = ['/login', '/forgot-password', '/reset-password', '/verify-email'];
 
 export default function MaintenanceGate({ children }: { children: React.ReactNode }) {
-  const { user, isLoading: authLoading } = useAuth();
+  const { user } = useAuth();
   const pathname = usePathname();
-  const [status, setStatus] = useState<{ enabled: boolean; message: string } | null>(null);
-  const [checked, setChecked] = useState(false);
+  const [status, setStatus] = useState<{ enabled: boolean; message: string } | null>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const cached = sessionStorage.getItem(STORAGE_MAINTENANCE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && typeof parsed.enabled === 'boolean') return parsed;
+        }
+      } catch {}
+    }
+    return null;
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -25,13 +36,15 @@ export default function MaintenanceGate({ children }: { children: React.ReactNod
       settingsApi
         .getMaintenanceStatus()
         .then((res) => {
-          if (!cancelled && res.success && res.data) setStatus(res.data);
+          if (!cancelled && res.success && res.data) {
+            setStatus(res.data);
+            try {
+              sessionStorage.setItem(STORAGE_MAINTENANCE_KEY, JSON.stringify(res.data));
+            } catch {}
+          }
         })
         .catch(() => {
           // If the status check itself fails, don't block the app - fail open
-        })
-        .finally(() => {
-          if (!cancelled) setChecked(true);
         });
     };
 
@@ -46,19 +59,16 @@ export default function MaintenanceGate({ children }: { children: React.ReactNod
   const isAdmin = user?.role === 'ADMIN';
   const isAlwaysAllowedRoute = ALWAYS_ALLOWED_PATHS.some((path) => pathname?.startsWith(path));
 
-  if (authLoading || isAdmin || isAlwaysAllowedRoute) {
+  // Admin and recovery routes can always proceed
+  if (isAdmin || isAlwaysAllowedRoute) {
     return <>{children}</>;
   }
 
-  // Wait for the first status check before rendering anything else, so pages
-  // don't fire doomed API calls (and log 503s) before we know maintenance is on.
-  if (!checked) {
-    return null;
-  }
-
+  // Only swap to the maintenance screen if maintenance mode is actively enabled
   if (status?.enabled) {
     return <MaintenanceScreen message={status.message} />;
   }
 
+  // Never block initial render with null — always fail open and render immediately
   return <>{children}</>;
 }

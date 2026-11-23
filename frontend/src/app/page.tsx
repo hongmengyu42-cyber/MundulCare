@@ -217,41 +217,56 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {specialties.map((spec) => {
-              const IconComponent = getSpecialtyIcon(spec.name);
-              const doctorCount = doctors.filter((d) =>
-                d.specialties?.some((s) => s.id === spec.id)
-              ).length;
+          {loading ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                <div
+                  key={i}
+                  className="h-28 rounded-2xl bg-slate-50/70 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 animate-pulse"
+                />
+              ))}
+            </div>
+          ) : specialties.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {specialties.map((spec) => {
+                const IconComponent = getSpecialtyIcon(spec.name);
+                const doctorCount = doctors.filter((d) =>
+                  d.specialties?.some((s) => s.id === spec.id)
+                ).length;
 
-              return (
-                <Link
-                  key={spec.id}
-                  href={`/doctors?specialtyId=${spec.id}`}
-                  className="p-5 rounded-2xl bg-slate-50/70 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 hover:border-[#aa5588]/40 dark:hover:border-[#dd99bb]/40 hover:bg-[#fbf5f8]/50 dark:hover:bg-slate-800/80 transition-all group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#aa5588] dark:text-[#dd99bb] flex items-center justify-center mb-3 shadow-2xs group-hover:scale-105 transition-transform">
-                      <IconComponent className="w-5 h-5" />
+                return (
+                  <Link
+                    key={spec.id}
+                    href={`/doctors?specialtyId=${spec.id}`}
+                    className="p-5 rounded-2xl bg-slate-50/70 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 hover:border-[#aa5588]/40 dark:hover:border-[#dd99bb]/40 hover:bg-[#fbf5f8]/50 dark:hover:bg-slate-800/80 transition-all group flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#aa5588] dark:text-[#dd99bb] flex items-center justify-center mb-3 shadow-2xs group-hover:scale-105 transition-transform">
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#aa5588] dark:group-hover:text-[#dd99bb] transition-colors">
+                        {spec.name}
+                      </h3>
+                      {spec.description && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                          {spec.description}
+                        </p>
+                      )}
                     </div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#aa5588] dark:group-hover:text-[#dd99bb] transition-colors">
-                      {spec.name}
-                    </h3>
-                    {spec.description && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                        {spec.description}
-                      </p>
-                    )}
-                  </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span>{doctorCount} {doctorCount === 1 ? 'specialist' : 'specialists'}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-[#aa5588] dark:group-hover:text-[#dd99bb] group-hover:translate-x-0.5 transition-all" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+                    <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>{doctorCount} {doctorCount === 1 ? 'specialist' : 'specialists'}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-[#aa5588] dark:group-hover:text-[#dd99bb] group-hover:translate-x-0.5 transition-all" />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-8 bg-slate-50/70 dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs">
+              No departments listed yet.
+            </div>
+          )}
         </div>
       </section>
 
