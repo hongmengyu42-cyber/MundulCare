@@ -116,7 +116,9 @@ export const authApi = {
   },
 
   login: async (data: LoginRequest): Promise<ApiResponse<AuthResponse>> => {
-    const res = await api.post<ApiResponse<AuthResponse>>('/auth/login', data);
+    const res = await api.post<ApiResponse<AuthResponse>>('/auth/login', data, {
+      timeout: 60000,
+    });
     return res.data;
   },
 
@@ -136,7 +138,9 @@ export const authApi = {
   },
 
   googleLogin: async (data: GoogleAuthRequest): Promise<ApiResponse<AuthResponse>> => {
-    const res = await api.post<ApiResponse<AuthResponse>>('/auth/google', data);
+    const res = await api.post<ApiResponse<AuthResponse>>('/auth/google', data, {
+      timeout: 60000,
+    });
     return res.data;
   },
 };

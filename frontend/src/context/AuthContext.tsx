@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { AuthResponse, Role } from '@/types/auth';
 import { syncAdminBranchScope } from '@/lib/adminBranchFilter';
 
@@ -54,7 +54,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(false);
   }, []);
 
-  const setAuth = (authData: AuthResponse) => {
+  const setAuth = useCallback((authData: AuthResponse) => {
     setToken(authData.token);
     const userData: CurrentUser = {
       userId: authData.userId,
@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (authData.role === 'ADMIN') {
       syncAdminBranchScope(authData.assignedBranch, authData.adminLevel);
     }
-  };
+  }, []);
 
   // Merges a partial update (e.g. new name or profile photo) into the stored user, without a full re-login
   const updateUser = (partial: Partial<CurrentUser>) => {
