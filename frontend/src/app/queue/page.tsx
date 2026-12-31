@@ -139,37 +139,42 @@ export default function WaitingRoomQueuePage() {
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans select-none">
       {/* Top TV Header Bar */}
-      <header className="px-6 sm:px-10 py-5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+      <header className="px-4 sm:px-8 lg:px-10 py-4 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         {/* Branding */}
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-linear-to-tr from-[#aa5588] to-[#dd99bb] text-white flex items-center justify-center font-black text-2xl shadow-lg">
-            +
-          </div>
+        <Link href="/" className="flex items-center gap-3 group">
+          <img
+            src="/logo.png"
+            alt="Mundul Care"
+            className="w-10 h-10 sm:w-11 sm:h-11 object-contain group-hover:scale-105 transition-transform shrink-0"
+          />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-black tracking-tight text-white">MundulCare</span>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Mundul <span className="text-[#dd99bb]">Care</span>
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
                 LIVE QUEUE
               </span>
             </div>
             <div className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
-              <Building2 className="w-3.5 h-3.5 text-slate-400" />
-              <span>
+              <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="truncate max-w-[200px] sm:max-w-none">
                 {selectedBranch === 'all'
                   ? 'All Campus Locations'
                   : branches.find((b) => b.name === selectedBranch)?.name || selectedBranch}
               </span>
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Live Controls & Digital Clock */}
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-4 w-full sm:w-auto">
           {/* Branch Filter dropdown */}
           <select
             value={selectedBranch}
             onChange={(e) => setSelectedBranch(e.target.value)}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-hidden cursor-pointer"
+            aria-label="Filter queue by branch"
+            className="flex-1 sm:flex-initial min-w-[140px] px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-hidden cursor-pointer"
           >
             <option value="all">All Branches</option>
             {branches.map((b) => (
@@ -179,39 +184,45 @@ export default function WaitingRoomQueuePage() {
             ))}
           </select>
 
-          {/* Sound Mute Toggle */}
-          <button
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className={`p-2.5 rounded-xl border transition-colors cursor-pointer ${
-              soundEnabled
-                ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
-                : 'bg-slate-800 border-slate-700 text-slate-500 hover:bg-slate-700'
-            }`}
-            title={soundEnabled ? 'Mute Chime' : 'Unmute Chime'}
-          >
-            {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
-          </button>
+          <div className="flex items-center gap-2">
+            {/* Sound Mute Toggle */}
+            <button
+              type="button"
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+                soundEnabled
+                  ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
+                  : 'bg-slate-800 border-slate-700 text-slate-500 hover:bg-slate-700'
+              }`}
+              title={soundEnabled ? 'Mute Chime' : 'Unmute Chime'}
+              aria-label={soundEnabled ? 'Mute Chime' : 'Unmute Chime'}
+            >
+              {soundEnabled ? <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />}
+            </button>
 
-          {/* Fullscreen Button */}
-          <button
-            onClick={toggleFullscreen}
-            className="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
-            title="Toggle Fullscreen"
-          >
-            {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
-          </button>
+            {/* Fullscreen Button (desktop/tablet) */}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="hidden sm:inline-flex p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
+              title="Toggle Fullscreen"
+              aria-label="Toggle Fullscreen"
+            >
+              {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
+            </button>
+          </div>
 
           {/* Big Digital Clock */}
-          <div className="text-right pl-3 border-l border-slate-800" suppressHydrationWarning>
-            <div className="text-2xl font-black font-mono tracking-wider text-white" suppressHydrationWarning>
+          <div className="text-right pl-2.5 sm:pl-3 border-l border-slate-800 shrink-0" suppressHydrationWarning>
+            <div className="text-lg sm:text-2xl font-black font-mono tracking-wider text-white" suppressHydrationWarning>
               {mounted && currentTime
                 ? currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
                 : '--:--:--'}
             </div>
-            <div className="text-xs text-slate-400 font-medium font-tabular" suppressHydrationWarning>
+            <div className="text-[11px] sm:text-xs text-slate-400 font-medium font-tabular" suppressHydrationWarning>
               {mounted && currentTime
                 ? currentTime.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
-                : 'MundulCare Outpatient'}
+                : 'Mundul Care Outpatient'}
             </div>
           </div>
         </div>
@@ -222,7 +233,7 @@ export default function WaitingRoomQueuePage() {
         {/* Left Column: Big Spotlight on NOW CALLING (7 Cols) */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           {/* Spotlight Hero Card */}
-          <div className="flex-1 rounded-3xl bg-linear-to-br from-slate-900 via-slate-900 to-indigo-950/60 border-2 border-indigo-500/40 p-8 sm:p-10 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div className="flex-1 rounded-3xl bg-linear-to-br from-slate-900 via-slate-900 to-[#aa5588]/20 border-2 border-[#aa5588]/40 p-8 sm:p-10 shadow-2xl flex flex-col justify-between relative overflow-hidden">
             {/* Ambient Background Glow */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#aa5588]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -291,7 +302,7 @@ export default function WaitingRoomQueuePage() {
           {/* Active In-Consultation Row */}
           <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5">
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Stethoscope className="w-4 h-4 text-indigo-400" />
+              <Stethoscope className="w-4 h-4 text-[#dd99bb]" />
               <span>Currently In Consultation Room</span>
             </h3>
 
@@ -303,10 +314,10 @@ export default function WaitingRoomQueuePage() {
                     className="p-3 rounded-xl bg-slate-800/60 border border-slate-700 flex items-center justify-between"
                   >
                     <div>
-                      <div className="text-lg font-black font-mono text-indigo-300">{apt.queueNumber}</div>
+                      <div className="text-lg font-black font-mono text-[#f3c5dc]">{apt.queueNumber}</div>
                       <div className="text-[11px] text-slate-400 truncate max-w-[100px]">{apt.doctorName}</div>
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#aa5588]/25 text-[#f3c5dc]">
                       {apt.roomNumber?.split(',')[0] || 'In Room'}
                     </span>
                   </div>

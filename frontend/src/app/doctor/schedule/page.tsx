@@ -190,8 +190,8 @@ export default function DoctorSchedulePage() {
   if (loading) {
     return (
       <div className="py-16 text-center">
-        <Loader2 className="w-7 h-7 text-[#aa5588] animate-spin mx-auto mb-2" />
-        <p className="text-xs text-slate-500">Loading your schedule configuration...</p>
+        <Loader2 className="w-7 h-7 text-[#aa5588] dark:text-[#dd99bb] animate-spin mx-auto mb-2" />
+        <p className="text-xs text-slate-500 dark:text-slate-400">Loading your schedule configuration...</p>
       </div>
     );
   }
@@ -215,24 +215,24 @@ export default function DoctorSchedulePage() {
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-          <Clock className="w-6 h-6 text-[#aa5588]" />
+        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+          <Clock className="w-6 h-6 text-[#aa5588] dark:text-[#dd99bb]" />
           <span>My Schedule &amp; Availability</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
           Configure working days, working hours, break windows, appointment duration, and blocked leave dates
         </p>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -242,14 +242,14 @@ export default function DoctorSchedulePage() {
         {/* Left: Weekly Working Hours & Break Times Editor */}
         <form
           onSubmit={handleSaveWeeklySchedule}
-          className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-5"
+          className="lg:col-span-8 bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-5"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Weekly Working Days, Hours &amp; Break Times
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Patients cannot book during your break window or outside your available days
               </p>
             </div>
@@ -257,7 +257,7 @@ export default function DoctorSchedulePage() {
             <div className="flex items-center gap-2">
               <label
                 htmlFor="slot-duration"
-                className="text-xs font-semibold text-slate-700 whitespace-nowrap"
+                className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap"
               >
                 Slot Duration:
               </label>
@@ -265,7 +265,7 @@ export default function DoctorSchedulePage() {
                 id="slot-duration"
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-[#aa5588] bg-[#fbf5f8]"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-[#aa5588] dark:text-[#dd99bb] bg-[#fbf5f8] dark:bg-pink-950/40"
               >
                 <option value={15}>15 mins</option>
                 <option value={20}>20 mins</option>
@@ -285,8 +285,8 @@ export default function DoctorSchedulePage() {
                   key={day}
                   className={`p-3.5 rounded-xl border transition-colors ${
                     row.isAvailable
-                      ? 'bg-[#fbf5f8]/30 border-[#edd5e3]'
-                      : 'bg-slate-50/60 border-slate-200/70 opacity-75'
+                      ? 'bg-[#fbf5f8]/30 border-[#edd5e3] dark:border-pink-900/60'
+                      : 'bg-slate-50/60 dark:bg-slate-900/60 border-slate-200/70 opacity-75'
                   }`}
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs">
@@ -302,7 +302,7 @@ export default function DoctorSchedulePage() {
                       />
                       <label
                         htmlFor={`avail-${day}`}
-                        className="font-bold text-slate-900 cursor-pointer"
+                        className="font-bold text-slate-900 dark:text-white cursor-pointer"
                       >
                         {day.charAt(0) + day.slice(1).toLowerCase()}
                       </label>
@@ -311,7 +311,7 @@ export default function DoctorSchedulePage() {
                     {row.isAvailable ? (
                       <>
                         <div className="sm:col-span-4 flex items-center gap-1.5">
-                          <span className="text-[11px] text-slate-500 font-semibold w-12">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold w-12">
                             Hours:
                           </span>
                           <input
@@ -321,9 +321,9 @@ export default function DoctorSchedulePage() {
                             onChange={(e) =>
                               handleDayChange(day, 'startTime', e.target.value)
                             }
-                            className="px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-900"
+                            className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
                           />
-                          <span className="text-slate-400">to</span>
+                          <span className="text-slate-400 dark:text-slate-400">to</span>
                           <input
                             type="time"
                             aria-label={`${day} end time`}
@@ -331,12 +331,12 @@ export default function DoctorSchedulePage() {
                             onChange={(e) =>
                               handleDayChange(day, 'endTime', e.target.value)
                             }
-                            className="px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-900"
+                            className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
                           />
                         </div>
 
                         <div className="sm:col-span-5 flex items-center gap-1.5">
-                          <span className="text-[11px] text-slate-500 font-semibold w-12">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold w-12">
                             Break:
                           </span>
                           <input
@@ -346,9 +346,9 @@ export default function DoctorSchedulePage() {
                             onChange={(e) =>
                               handleDayChange(day, 'breakStart', e.target.value)
                             }
-                            className="px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-900"
+                            className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
                           />
-                          <span className="text-slate-400">to</span>
+                          <span className="text-slate-400 dark:text-slate-400">to</span>
                           <input
                             type="time"
                             aria-label={`${day} break end`}
@@ -356,12 +356,12 @@ export default function DoctorSchedulePage() {
                             onChange={(e) =>
                               handleDayChange(day, 'breakEnd', e.target.value)
                             }
-                            className="px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-900"
+                            className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
                           />
                         </div>
                       </>
                     ) : (
-                      <div className="sm:col-span-9 text-xs text-slate-400 italic">
+                      <div className="sm:col-span-9 text-xs text-slate-400 dark:text-slate-400 italic">
                         Day off — Not accepting consultations
                       </div>
                     )}
@@ -385,20 +385,20 @@ export default function DoctorSchedulePage() {
 
         {/* Right: Block Unavailable Dates (Leave / Off Days) */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+          <div className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-2xs space-y-4">
             <div className="flex items-center gap-2">
               <CalendarOff className="w-5 h-5 text-rose-500" />
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Block Unavailable Dates
               </h2>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Block specific dates for leave, conferences, or surgery duty. Patients cannot book on blocked dates.
             </p>
 
             <form onSubmit={handleAddBlockedDate} className="space-y-3 text-xs">
               <div>
-                <label htmlFor="blk-date" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="blk-date" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Date to Block *
                 </label>
                 <input
@@ -407,11 +407,11 @@ export default function DoctorSchedulePage() {
                   required
                   value={blockDate}
                   onChange={(e) => setBlockDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
               <div>
-                <label htmlFor="blk-reason" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="blk-reason" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Reason / Leave Note
                 </label>
                 <input
@@ -420,7 +420,7 @@ export default function DoctorSchedulePage() {
                   value={blockReason}
                   onChange={(e) => setBlockReason(e.target.value)}
                   placeholder="e.g. Medical Conference, Personal Leave"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
               <button
@@ -433,12 +433,12 @@ export default function DoctorSchedulePage() {
               </button>
             </form>
 
-            <div className="pt-3 border-t border-slate-100 space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
                 Blocked Dates ({calendar?.unavailableDates.length || 0})
               </p>
               {calendar?.unavailableDates.length === 0 ? (
-                <p className="text-xs text-slate-400">No blocked dates configured.</p>
+                <p className="text-xs text-slate-400 dark:text-slate-400">No blocked dates configured.</p>
               ) : (
                 <div className="space-y-2 max-h-56 overflow-y-auto">
                   {calendar?.unavailableDates.map((u) => (
@@ -448,7 +448,7 @@ export default function DoctorSchedulePage() {
                     >
                       <div>
                         <p className="font-bold text-rose-900">{u.unavailableDate}</p>
-                        <p className="text-[11px] text-rose-700">{u.reason}</p>
+                        <p className="text-[11px] text-rose-700 dark:text-rose-300">{u.reason}</p>
                       </div>
                       <button
                         type="button"
@@ -468,28 +468,28 @@ export default function DoctorSchedulePage() {
       </div>
 
       {/* Weekly / Monthly Schedule Calendar Overview */}
-      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
+      <section className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#aa5588]" />
+            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-[#aa5588] dark:text-[#dd99bb]" />
               <span>
                 {viewMode === 'WEEKLY' ? 'Weekly' : 'Monthly (30-Day)'} Schedule Calendar
               </span>
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Combined view of your working hours, blocked dates, and booked patient slots
             </p>
           </div>
 
-          <div className="inline-flex rounded-xl border border-slate-200 p-1 bg-slate-50">
+          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 p-1 bg-slate-50 dark:bg-slate-900/70">
             <button
               type="button"
               onClick={() => setViewMode('WEEKLY')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                 viewMode === 'WEEKLY'
-                  ? 'bg-white text-[#aa5588] shadow-2xs'
-                  : 'text-slate-600'
+                  ? 'bg-white dark:bg-[#111726] text-[#aa5588] dark:text-[#dd99bb] shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300'
               }`}
             >
               Weekly (7 Days)
@@ -499,8 +499,8 @@ export default function DoctorSchedulePage() {
               onClick={() => setViewMode('MONTHLY')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                 viewMode === 'MONTHLY'
-                  ? 'bg-white text-[#aa5588] shadow-2xs'
-                  : 'text-slate-600'
+                  ? 'bg-white dark:bg-[#111726] text-[#aa5588] dark:text-[#dd99bb] shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300'
               }`}
             >
               Monthly (30 Days)
@@ -514,37 +514,37 @@ export default function DoctorSchedulePage() {
               key={item.iso}
               className={`p-3.5 rounded-xl border text-xs space-y-2 ${
                 item.blocked
-                  ? 'bg-rose-50/40 border-rose-200'
+                  ? 'bg-rose-50/40 border-rose-200 dark:border-rose-900/60'
                   : item.workingRule?.isAvailable
-                  ? 'bg-white border-slate-200'
-                  : 'bg-slate-50/70 border-slate-200/60'
+                  ? 'bg-white dark:bg-[#111726] border-slate-200 dark:border-slate-800'
+                  : 'bg-slate-50/70 dark:bg-slate-900/70 border-slate-200/60'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-900">{item.iso}</span>
-                <span className="text-[10px] font-bold uppercase text-slate-500">
+                <span className="font-bold text-slate-900 dark:text-white">{item.iso}</span>
+                <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                   {item.weekday.slice(0, 3)}
                 </span>
               </div>
 
               {item.blocked ? (
-                <p className="text-[11px] font-semibold text-rose-700">
+                <p className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">
                   Blocked: {item.blocked.reason}
                 </p>
               ) : item.workingRule?.isAvailable ? (
-                <p className="text-[11px] text-emerald-700 font-medium">
+                <p className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
                   Hours: {item.workingRule.startTime} - {item.workingRule.endTime}
                 </p>
               ) : (
-                <p className="text-[11px] text-slate-400">Regular Day Off</p>
+                <p className="text-[11px] text-slate-400 dark:text-slate-400">Regular Day Off</p>
               )}
 
               {item.appts.length > 0 && (
-                <div className="space-y-1 pt-1 border-t border-slate-100">
+                <div className="space-y-1 pt-1 border-t border-slate-100 dark:border-slate-800">
                   {item.appts.map((a) => (
                     <div
                       key={a.id}
-                      className="px-2 py-1 rounded bg-[#fbf5f8] text-[#aa5588] font-semibold text-[11px] flex items-center justify-between"
+                      className="px-2 py-1 rounded bg-[#fbf5f8] dark:bg-pink-950/40 text-[#aa5588] dark:text-[#dd99bb] font-semibold text-[11px] flex items-center justify-between"
                     >
                       <span className="truncate">{a.patientName}</span>
                       <span>{a.startTime}</span>

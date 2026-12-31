@@ -27,7 +27,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </div>
 
       {/* Footer copyright */}
-      <div className="mt-8 text-center text-xs text-slate-400 dark:text-slate-500">
+      <div className="mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
         &copy; {new Date().getFullYear()} MundulCare Hospital. All rights reserved.
       </div>
     </div>

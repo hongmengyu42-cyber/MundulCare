@@ -225,11 +225,11 @@ export default function DoctorMedicalRecordsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-            <FileText className="w-6 h-6 text-[#aa5588]" />
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <FileText className="w-6 h-6 text-[#aa5588] dark:text-[#dd99bb]" />
             <span>Medical Records Management</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             Create and manage clinical records, vitals, diagnoses, and treatment plans with full version history
           </p>
         </div>
@@ -245,24 +245,24 @@ export default function DoctorMedicalRecordsPage() {
       </div>
 
       {/* Filters */}
-      <search className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+      <search className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-2xs">
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div className="sm:col-span-6">
             <label
               htmlFor="rec-search"
-              className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
+              className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1"
             >
               Search Diagnosis, Symptoms, or Patient
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="rec-search"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search diagnosis, symptoms, patient name, or PT code..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -270,7 +270,7 @@ export default function DoctorMedicalRecordsPage() {
           <div className="sm:col-span-5">
             <label
               htmlFor="rec-patient"
-              className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
+              className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1"
             >
               Filter by Authorized Patient
             </label>
@@ -280,7 +280,7 @@ export default function DoctorMedicalRecordsPage() {
               onChange={(e) =>
                 setFilterPatientId(e.target.value ? Number(e.target.value) : undefined)
               }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white text-slate-900"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
             >
               <option value="">All My Authored Records</option>
               {patients.map((pt) => (
@@ -298,7 +298,7 @@ export default function DoctorMedicalRecordsPage() {
                 setFilterPatientId(undefined);
                 setSearchQuery('');
               }}
-              className="w-full py-2 px-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="w-full py-2 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
             >
               Reset
             </button>
@@ -309,19 +309,19 @@ export default function DoctorMedicalRecordsPage() {
       {/* Records List */}
       {loading ? (
         <div className="py-16 text-center">
-          <Loader2 className="w-7 h-7 text-[#aa5588] animate-spin mx-auto mb-2" />
-          <p className="text-xs text-slate-500">Loading clinical records...</p>
+          <Loader2 className="w-7 h-7 text-[#aa5588] dark:text-[#dd99bb] animate-spin mx-auto mb-2" />
+          <p className="text-xs text-slate-500 dark:text-slate-400">Loading clinical records...</p>
         </div>
       ) : error ? (
-        <div className="bg-white rounded-2xl border border-rose-200 p-8 text-center">
+        <div className="bg-white dark:bg-[#111726] rounded-2xl border border-rose-200 dark:border-rose-900/60 p-8 text-center">
           <AlertCircle className="w-8 h-8 text-rose-500 mx-auto mb-2" />
-          <p className="text-sm font-bold text-slate-900">{error}</p>
+          <p className="text-sm font-bold text-slate-900 dark:text-white">{error}</p>
         </div>
       ) : records.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center">
           <FileText className="w-10 h-10 text-slate-300 mx-auto mb-2.5" />
-          <p className="text-sm font-bold text-slate-800">No clinical records found</p>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No clinical records found</p>
+          <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">
             Click &ldquo;New Clinical Record&rdquo; to document vitals, diagnosis, and treatment plan for a patient.
           </p>
         </div>
@@ -330,30 +330,30 @@ export default function DoctorMedicalRecordsPage() {
           {records.map((rec) => (
             <div
               key={rec.id}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4"
+              className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-2xs space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/doctor/patients/${rec.patientUserId}`}
-                      className="text-base font-extrabold text-slate-900 hover:text-[#aa5588]"
+                      className="text-base font-extrabold text-slate-900 dark:text-white hover:text-[#aa5588] dark:hover:text-[#dd99bb]"
                     >
                       {rec.patientName}
                     </Link>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
                       {rec.patientCode}
                     </span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#fbf5f8] text-[#aa5588] border border-[#edd5e3]">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#fbf5f8] dark:bg-pink-950/40 text-[#aa5588] dark:text-[#dd99bb] border border-[#edd5e3] dark:border-pink-900/60">
                       Record #{rec.id} • v{rec.version}
                     </span>
                     {rec.appointmentId && (
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
                         Appt #{rec.appointmentId} ({rec.appointmentDate})
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 dark:text-slate-400 mt-0.5">
                     Created {rec.createdAt} • Attending: {rec.doctorName} ({rec.doctorSpecialty})
                   </p>
                 </div>
@@ -363,16 +363,16 @@ export default function DoctorMedicalRecordsPage() {
                     <button
                       type="button"
                       onClick={() => setHistoryRecord(rec)}
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <History className="w-3.5 h-3.5 text-[#aa5588]" />
+                      <History className="w-3.5 h-3.5 text-[#aa5588] dark:text-[#dd99bb]" />
                       <span>History ({rec.revisions.length})</span>
                     </button>
                   )}
 
                   <Link
                     href={`/doctor/prescriptions?patientUserId=${rec.patientUserId}&medicalRecordId=${rec.id}`}
-                    className="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs font-semibold inline-flex items-center gap-1 hover:bg-emerald-100"
+                    className="px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1 hover:bg-emerald-100"
                   >
                     <Pill className="w-3.5 h-3.5" />
                     <span>Prescribe</span>
@@ -382,7 +382,7 @@ export default function DoctorMedicalRecordsPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenAmend(rec)}
-                      className="px-3 py-1.5 rounded-xl border border-[#edd5e3] bg-[#fbf5f8] text-[#aa5588] hover:bg-[#f3e4ec] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl border border-[#edd5e3] dark:border-pink-900/60 bg-[#fbf5f8] dark:bg-pink-950/40 text-[#aa5588] dark:text-[#dd99bb] hover:bg-[#f3e4ec] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Amend</span>
@@ -393,49 +393,49 @@ export default function DoctorMedicalRecordsPage() {
 
               {/* Vitals Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-rose-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] text-slate-400 font-semibold">Blood Pressure</p>
-                    <p className="font-bold text-slate-900">
+                    <p className="text-[10px] text-slate-400 dark:text-slate-400 font-semibold">Blood Pressure</p>
+                    <p className="font-bold text-slate-900 dark:text-white">
                       {rec.bloodPressureSystolic && rec.bloodPressureDiastolic
                         ? `${rec.bloodPressureSystolic}/${rec.bloodPressureDiastolic} mmHg`
                         : '—'}
                     </p>
                   </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
-                  <HeartPulse className="w-4 h-4 text-[#aa5588] shrink-0" />
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                  <HeartPulse className="w-4 h-4 text-[#aa5588] dark:text-[#dd99bb] shrink-0" />
                   <div>
-                    <p className="text-[10px] text-slate-400 font-semibold">Heart Rate</p>
-                    <p className="font-bold text-slate-900">
+                    <p className="text-[10px] text-slate-400 dark:text-slate-400 font-semibold">Heart Rate</p>
+                    <p className="font-bold text-slate-900 dark:text-white">
                       {rec.heartRate ? `${rec.heartRate} bpm` : '—'}
                     </p>
                   </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 flex items-center gap-2">
                   <Thermometer className="w-4 h-4 text-amber-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] text-slate-400 font-semibold">Temperature</p>
-                    <p className="font-bold text-slate-900">
+                    <p className="text-[10px] text-slate-400 dark:text-slate-400 font-semibold">Temperature</p>
+                    <p className="font-bold text-slate-900 dark:text-white">
                       {rec.temperatureC ? `${rec.temperatureC} °C` : '—'}
                     </p>
                   </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 flex items-center gap-2">
                   <Wind className="w-4 h-4 text-sky-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] text-slate-400 font-semibold">Resp. Rate</p>
-                    <p className="font-bold text-slate-900">
+                    <p className="text-[10px] text-slate-400 dark:text-slate-400 font-semibold">Resp. Rate</p>
+                    <p className="font-bold text-slate-900 dark:text-white">
                       {rec.respiratoryRate ? `${rec.respiratoryRate} /min` : '—'}
                     </p>
                   </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 flex items-center gap-2">
                   <Droplets className="w-4 h-4 text-emerald-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] text-slate-400 font-semibold">SpO2</p>
-                    <p className="font-bold text-slate-900">
+                    <p className="text-[10px] text-slate-400 dark:text-slate-400 font-semibold">SpO2</p>
+                    <p className="font-bold text-slate-900 dark:text-white">
                       {rec.oxygenSaturation ? `${rec.oxygenSaturation}%` : '—'}
                     </p>
                   </div>
@@ -446,17 +446,17 @@ export default function DoctorMedicalRecordsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-2">
                   <div>
-                    <span className="font-bold text-slate-500 uppercase text-[10px] tracking-wider block">
+                    <span className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider block">
                       Diagnosis
                     </span>
-                    <p className="text-sm font-bold text-slate-900 mt-0.5">{rec.diagnosis}</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">{rec.diagnosis}</p>
                   </div>
                   {rec.symptoms && (
                     <div>
-                      <span className="font-bold text-slate-500 uppercase text-[10px] tracking-wider block">
+                      <span className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider block">
                         Presenting Symptoms
                       </span>
-                      <p className="text-slate-700 mt-0.5">{rec.symptoms}</p>
+                      <p className="text-slate-700 dark:text-slate-300 mt-0.5">{rec.symptoms}</p>
                     </div>
                   )}
                 </div>
@@ -464,18 +464,18 @@ export default function DoctorMedicalRecordsPage() {
                 <div className="space-y-2">
                   {rec.treatmentPlan && (
                     <div>
-                      <span className="font-bold text-slate-500 uppercase text-[10px] tracking-wider block">
+                      <span className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider block">
                         Treatment Plan
                       </span>
-                      <p className="text-slate-700 mt-0.5">{rec.treatmentPlan}</p>
+                      <p className="text-slate-700 dark:text-slate-300 mt-0.5">{rec.treatmentPlan}</p>
                     </div>
                   )}
                   {rec.clinicalNotes && (
                     <div>
-                      <span className="font-bold text-slate-500 uppercase text-[10px] tracking-wider block">
+                      <span className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider block">
                         Doctor&apos;s Clinical Notes
                       </span>
-                      <p className="text-slate-600 mt-0.5">{rec.clinicalNotes}</p>
+                      <p className="text-slate-600 dark:text-slate-300 mt-0.5">{rec.clinicalNotes}</p>
                     </div>
                   )}
                   {(rec.followUpRecommendation || rec.followUpDate) && (
@@ -503,22 +503,22 @@ export default function DoctorMedicalRecordsPage() {
           onClick={() => setCreateOpen(false)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-              <h2 className="text-base font-bold text-slate-900">Create Clinical Medical Record</h2>
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Create Clinical Medical Record</h2>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {formError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+              <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300">
                 {formError}
               </div>
             )}
@@ -526,7 +526,7 @@ export default function DoctorMedicalRecordsPage() {
             <form onSubmit={handleCreateSubmit} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cr-patient" className="block font-semibold text-slate-700 mb-1">
+                  <label htmlFor="cr-patient" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Authorized Patient *
                   </label>
                   <select
@@ -540,7 +540,7 @@ export default function DoctorMedicalRecordsPage() {
                         appointmentId: null,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
                   >
                     <option value="">Select patient...</option>
                     {patients.map((pt) => (
@@ -552,7 +552,7 @@ export default function DoctorMedicalRecordsPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="cr-appt" className="block font-semibold text-slate-700 mb-1">
+                  <label htmlFor="cr-appt" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Appointment Reference (optional)
                   </label>
                   <select
@@ -564,7 +564,7 @@ export default function DoctorMedicalRecordsPage() {
                         appointmentId: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
                   >
                     <option value="">General Consultation (No specific slot)</option>
                     {patientAppointments.map((a) => (
@@ -577,13 +577,13 @@ export default function DoctorMedicalRecordsPage() {
               </div>
 
               {/* Vital Signs */}
-              <fieldset className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <legend className="text-[11px] font-bold uppercase tracking-wider text-[#aa5588] px-1">
+              <fieldset className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+                <legend className="text-[11px] font-bold uppercase tracking-wider text-[#aa5588] dark:text-[#dd99bb] px-1">
                   Vital Signs
                 </legend>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-1">
                   <div>
-                    <label htmlFor="cr-bps" className="block font-semibold text-slate-600 mb-1">
+                    <label htmlFor="cr-bps" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                       BP Systolic (mmHg)
                     </label>
                     <input
@@ -596,11 +596,11 @@ export default function DoctorMedicalRecordsPage() {
                           bloodPressureSystolic: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cr-bpd" className="block font-semibold text-slate-600 mb-1">
+                    <label htmlFor="cr-bpd" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                       BP Diastolic (mmHg)
                     </label>
                     <input
@@ -613,11 +613,11 @@ export default function DoctorMedicalRecordsPage() {
                           bloodPressureDiastolic: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cr-hr" className="block font-semibold text-slate-600 mb-1">
+                    <label htmlFor="cr-hr" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                       Heart Rate (bpm)
                     </label>
                     <input
@@ -630,11 +630,11 @@ export default function DoctorMedicalRecordsPage() {
                           heartRate: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cr-temp" className="block font-semibold text-slate-600 mb-1">
+                    <label htmlFor="cr-temp" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                       Body Temp (°C)
                     </label>
                     <input
@@ -648,11 +648,11 @@ export default function DoctorMedicalRecordsPage() {
                           temperatureC: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cr-rr" className="block font-semibold text-slate-600 mb-1">
+                    <label htmlFor="cr-rr" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                       Resp. Rate (/min)
                     </label>
                     <input
@@ -665,11 +665,11 @@ export default function DoctorMedicalRecordsPage() {
                           respiratoryRate: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cr-spo2" className="block font-semibold text-slate-600 mb-1">
+                    <label htmlFor="cr-spo2" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                       Oxygen Sat. SpO2 (%)
                     </label>
                     <input
@@ -682,14 +682,14 @@ export default function DoctorMedicalRecordsPage() {
                           oxygenSaturation: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                     />
                   </div>
                 </div>
               </fieldset>
 
               <div>
-                <label htmlFor="cr-symptoms" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="cr-symptoms" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Presenting Symptoms
                 </label>
                 <textarea
@@ -698,12 +698,12 @@ export default function DoctorMedicalRecordsPage() {
                   value={createForm.symptoms || ''}
                   onChange={(e) => setCreateForm({ ...createForm, symptoms: e.target.value })}
                   placeholder="Describe patient's reported symptoms and duration..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="cr-diagnosis" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="cr-diagnosis" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Clinical Diagnosis *
                 </label>
                 <input
@@ -713,12 +713,12 @@ export default function DoctorMedicalRecordsPage() {
                   value={createForm.diagnosis}
                   onChange={(e) => setCreateForm({ ...createForm, diagnosis: e.target.value })}
                   placeholder="e.g. Acute Upper Respiratory Infection, Stage 1 Hypertension..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="cr-treatment" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="cr-treatment" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Treatment Plan
                 </label>
                 <textarea
@@ -727,12 +727,12 @@ export default function DoctorMedicalRecordsPage() {
                   value={createForm.treatmentPlan || ''}
                   onChange={(e) => setCreateForm({ ...createForm, treatmentPlan: e.target.value })}
                   placeholder="Medications, procedures, lifestyle modifications..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="cr-notes" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="cr-notes" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Doctor&apos;s Clinical Notes
                 </label>
                 <textarea
@@ -741,13 +741,13 @@ export default function DoctorMedicalRecordsPage() {
                   value={createForm.clinicalNotes || ''}
                   onChange={(e) => setCreateForm({ ...createForm, clinicalNotes: e.target.value })}
                   placeholder="Physical examination findings and differential notes..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cr-followup" className="block font-semibold text-slate-700 mb-1">
+                  <label htmlFor="cr-followup" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Follow-Up Recommendations
                   </label>
                   <input
@@ -758,13 +758,13 @@ export default function DoctorMedicalRecordsPage() {
                       setCreateForm({ ...createForm, followUpRecommendation: e.target.value })
                     }
                     placeholder="e.g. Return in 2 weeks for BP re-check"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="cr-followupdate"
-                    className="block font-semibold text-slate-700 mb-1"
+                    className="block font-semibold text-slate-700 dark:text-slate-300 mb-1"
                   >
                     Recommended Follow-Up Date
                   </label>
@@ -773,16 +773,16 @@ export default function DoctorMedicalRecordsPage() {
                     type="date"
                     value={createForm.followUpDate || ''}
                     onChange={(e) => setCreateForm({ ...createForm, followUpDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setCreateOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 font-semibold text-slate-600 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -806,37 +806,37 @@ export default function DoctorMedicalRecordsPage() {
           onClick={() => setAmendingRecord(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   Amend Clinical Record #{amendingRecord.id} (Current v{amendingRecord.version})
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   The previous version will be archived in the immutable audit revision log.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAmendingRecord(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {formError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+              <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300">
                 {formError}
               </div>
             )}
 
             <form onSubmit={handleAmendSubmit} className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
                 <div>
-                  <label htmlFor="am-bps" className="block font-semibold text-slate-600 mb-1">
+                  <label htmlFor="am-bps" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     BP Systolic
                   </label>
                   <input
@@ -849,11 +849,11 @@ export default function DoctorMedicalRecordsPage() {
                         bloodPressureSystolic: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="am-bpd" className="block font-semibold text-slate-600 mb-1">
+                  <label htmlFor="am-bpd" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     BP Diastolic
                   </label>
                   <input
@@ -866,11 +866,11 @@ export default function DoctorMedicalRecordsPage() {
                         bloodPressureDiastolic: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="am-hr" className="block font-semibold text-slate-600 mb-1">
+                  <label htmlFor="am-hr" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Heart Rate
                   </label>
                   <input
@@ -883,11 +883,11 @@ export default function DoctorMedicalRecordsPage() {
                         heartRate: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="am-temp" className="block font-semibold text-slate-600 mb-1">
+                  <label htmlFor="am-temp" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Temp (°C)
                   </label>
                   <input
@@ -901,11 +901,11 @@ export default function DoctorMedicalRecordsPage() {
                         temperatureC: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="am-rr" className="block font-semibold text-slate-600 mb-1">
+                  <label htmlFor="am-rr" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Resp. Rate
                   </label>
                   <input
@@ -918,11 +918,11 @@ export default function DoctorMedicalRecordsPage() {
                         respiratoryRate: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="am-spo2" className="block font-semibold text-slate-600 mb-1">
+                  <label htmlFor="am-spo2" className="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     SpO2 (%)
                   </label>
                   <input
@@ -935,13 +935,13 @@ export default function DoctorMedicalRecordsPage() {
                         oxygenSaturation: e.target.value ? Number(e.target.value) : null,
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="am-diag" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="am-diag" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Diagnosis *
                 </label>
                 <input
@@ -950,12 +950,12 @@ export default function DoctorMedicalRecordsPage() {
                   required
                   value={amendForm.diagnosis}
                   onChange={(e) => setAmendForm({ ...amendForm, diagnosis: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="am-symp" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="am-symp" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Symptoms
                 </label>
                 <textarea
@@ -963,12 +963,12 @@ export default function DoctorMedicalRecordsPage() {
                   rows={2}
                   value={amendForm.symptoms || ''}
                   onChange={(e) => setAmendForm({ ...amendForm, symptoms: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="am-plan" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="am-plan" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Treatment Plan
                 </label>
                 <textarea
@@ -976,12 +976,12 @@ export default function DoctorMedicalRecordsPage() {
                   rows={2}
                   value={amendForm.treatmentPlan || ''}
                   onChange={(e) => setAmendForm({ ...amendForm, treatmentPlan: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="am-notes" className="block font-semibold text-slate-700 mb-1">
+                <label htmlFor="am-notes" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Clinical Notes
                 </label>
                 <textarea
@@ -989,12 +989,12 @@ export default function DoctorMedicalRecordsPage() {
                   rows={2}
                   value={amendForm.clinicalNotes || ''}
                   onChange={(e) => setAmendForm({ ...amendForm, clinicalNotes: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800"
                 />
               </div>
 
               <div>
-                <label htmlFor="am-reason" className="block font-bold text-[#aa5588] mb-1">
+                <label htmlFor="am-reason" className="block font-bold text-[#aa5588] dark:text-[#dd99bb] mb-1">
                   Reason for Amendment (Required for Clinical Audit Log) *
                 </label>
                 <input
@@ -1004,15 +1004,15 @@ export default function DoctorMedicalRecordsPage() {
                   value={amendForm.amendmentReason}
                   onChange={(e) => setAmendForm({ ...amendForm, amendmentReason: e.target.value })}
                   placeholder="e.g. Updated diagnosis after lab results returned..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#edd5e3] bg-[#fbf5f8]/40"
+                  className="w-full px-3 py-2 rounded-xl border border-[#edd5e3] dark:border-pink-900/60 bg-[#fbf5f8]/40"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setAmendingRecord(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 font-semibold text-slate-600 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1036,20 +1036,20 @@ export default function DoctorMedicalRecordsPage() {
           onClick={() => setHistoryRecord(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto space-y-4"
+            className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 max-w-xl w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   Clinical Record #{historyRecord.id} — Revision Audit History
                 </h2>
-                <p className="text-xs text-slate-500">Patient: {historyRecord.patientName}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Patient: {historyRecord.patientName}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setHistoryRecord(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1059,23 +1059,23 @@ export default function DoctorMedicalRecordsPage() {
               {historyRecord.revisions.map((rev) => (
                 <div
                   key={rev.id}
-                  className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#aa5588]">Archived Version v{rev.version}</span>
-                    <span className="text-slate-400">{rev.createdAt}</span>
+                    <span className="font-bold text-[#aa5588] dark:text-[#dd99bb]">Archived Version v{rev.version}</span>
+                    <span className="text-slate-400 dark:text-slate-400">{rev.createdAt}</span>
                   </div>
-                  <p className="text-slate-600">
+                  <p className="text-slate-600 dark:text-slate-300">
                     <strong>Amended by:</strong> {rev.amendedByDoctorName}
                   </p>
-                  <p className="text-amber-800 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1">
+                  <p className="text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-900/60 rounded-lg px-2.5 py-1">
                     <strong>Amendment Reason:</strong> {rev.amendmentReason}
                   </p>
-                  <p className="text-slate-800 pt-1">
+                  <p className="text-slate-800 dark:text-slate-100 pt-1">
                     <strong>Previous Diagnosis:</strong> {rev.diagnosis}
                   </p>
                   {rev.treatmentPlan && (
-                    <p className="text-slate-600">
+                    <p className="text-slate-600 dark:text-slate-300">
                       <strong>Previous Plan:</strong> {rev.treatmentPlan}
                     </p>
                   )}

@@ -15,7 +15,6 @@ import { aiApi } from '@/lib/api';
 import { SymptomMatchResponse, SymptomMatchRequest } from '@/types/doctor';
 import DoctorCard from '@/components/DoctorCard';
 import { usePatientLocationBranch } from '@/lib/locationRecommender';
-import CustomSelect from '@/components/CustomSelect';
 
 const SAMPLE_PROMPTS = [
   'Chest tightness and irregular heart palpitations',
@@ -34,9 +33,7 @@ export default function AiSymptomAssistant() {
 
   const {
     selectedProvince,
-    setSelectedProvince,
     recommendation,
-    allProvinces,
   } = usePatientLocationBranch();
 
   const handleMatch = async (e?: React.FormEvent, customPrompt?: string) => {
@@ -92,56 +89,38 @@ export default function AiSymptomAssistant() {
         </p>
       </div>
 
-      {/* Main Search Box - floating with a soft glow halo and a breathing contact shadow */}
+      {/* Main Search Box - steady, interactive container with subtle ambient halo */}
       <div className="relative">
         <div className="ai-card-glow absolute -inset-4 rounded-4xl pointer-events-none" aria-hidden="true" />
-        <div className="ai-card-shadow absolute -bottom-4 left-1/2 w-4/5 h-6 bg-slate-900/30 rounded-full blur-xl pointer-events-none" aria-hidden="true" />
 
-        <div className="ai-card-float relative bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-lg dark:shadow-none p-5 sm:p-7 transition-colors">
-          {/* Patient Location Context & Nearest Branch Targeting */}
-          <div className="mb-4 pb-4 border-b border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="relative bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-lg dark:shadow-none p-5 sm:p-7 transition-colors">
+          {/* Patient Location Context (Synced with Nearest Branch banner above) */}
+          <div className="mb-4 pb-3.5 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5 text-xs">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="w-7 h-7 rounded-lg bg-[#fbf5f8] dark:bg-pink-950/40 border border-[#edd5e3] dark:border-pink-900/60 flex items-center justify-center text-[#aa5588] dark:text-[#dd99bb] shrink-0">
+              <span className="w-6 h-6 rounded-lg bg-[#fbf5f8] dark:bg-pink-950/40 border border-[#edd5e3] dark:border-pink-900/60 flex items-center justify-center text-[#aa5588] dark:text-[#dd99bb] shrink-0">
                 <MapPin className="w-3.5 h-3.5" />
               </span>
               <div className="min-w-0">
-                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                  Patient Location (Nearest Branch Scope)
-                </span>
                 {activeBranchName ? (
-                  <p className="font-bold text-slate-800 dark:text-slate-200 truncate">
-                    Filtered for{' '}
-                    <span className="text-[#aa5588] dark:text-[#dd99bb] font-extrabold">{selectedProvince}</span>{' '}
-                    → Doctors strictly at{' '}
-                    <span className="text-slate-900 dark:text-white font-extrabold">{activeBranchName}</span>
+                  <p className="text-slate-700 dark:text-slate-300 truncate">
+                    Matching for{' '}
+                    <span className="text-[#aa5588] dark:text-[#dd99bb] font-bold">{selectedProvince}</span>{' '}
+                    &rarr; <span className="text-slate-900 dark:text-white font-semibold">{activeBranchName}</span>
                   </p>
                 ) : (
                   <p className="text-slate-600 dark:text-slate-400">
-                    No province selected (Showing all branches)
+                    Showing specialists across <span className="font-semibold text-slate-800 dark:text-slate-200">all branches</span>
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="w-full sm:w-56 shrink-0">
-              <CustomSelect
-                value={selectedProvince}
-                onChange={(val) => {
-                  setSelectedProvince(val);
-                  setResult(null);
-                }}
-                placeholder="Choose Province..."
-                accentColor="#aa5588"
-                className="w-full text-xs"
-                options={[
-                  { value: '', label: 'All Cambodia (No Filter)' },
-                  ...allProvinces.map((p) => ({
-                    value: p.name,
-                    label: `${p.name} (${p.khmerName})`,
-                  })),
-                ]}
-              />
-            </div>
+            <a
+              href="#nearest-branch"
+              className="px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-[#fbf5f8] dark:hover:bg-pink-950/40 border border-slate-200 dark:border-slate-700 text-[#aa5588] dark:text-[#dd99bb] font-semibold transition-colors shrink-0"
+            >
+              {activeBranchName ? 'Change Location' : 'Select Branch'}
+            </a>
           </div>
 
           <form onSubmit={(e) => handleMatch(e)} className="space-y-4">
@@ -189,7 +168,7 @@ export default function AiSymptomAssistant() {
 
           {/* Quick Suggestion Chips */}
           <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-            <span className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <span className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
               Common Inquiries:
             </span>
             <div className="flex flex-wrap gap-2">
@@ -227,7 +206,7 @@ export default function AiSymptomAssistant() {
                 <Stethoscope className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Recommended Department
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -238,8 +217,8 @@ export default function AiSymptomAssistant() {
 
             <div className="flex flex-wrap items-center gap-2">
               {result.recommendedBranch && (
-                <span className="px-3 py-1 rounded-full bg-[#f5f3ff] dark:bg-purple-950/50 text-[#6D28D9] dark:text-purple-300 font-bold text-xs border border-[#ddd6fe] dark:border-purple-900/60 flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5" />
+                <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#aa5588] dark:text-[#dd99bb]" />
                   {result.recommendedBranch}
                 </span>
               )}

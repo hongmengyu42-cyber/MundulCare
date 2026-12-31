@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Heart,
@@ -13,6 +13,7 @@ import {
   PhoneCall,
   Stethoscope,
   ChevronDown,
+  RefreshCw,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import AiSymptomAssistant from '@/components/AiSymptomAssistant';
@@ -38,35 +39,40 @@ export default function HomePage() {
   const [specialties, setSpecialties] = useState<Specialty[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+
+  const fetchData = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const [specRes, docRes] = await Promise.all([
+        specialtyApi.getAll(),
+        doctorApi.getAll(),
+      ]);
+      if (specRes.success && specRes.data) {
+        setSpecialties(specRes.data);
+      }
+      if (docRes.success && docRes.data) {
+        setDoctors(docRes.data);
+      }
+    } catch (err) {
+      console.error('Failed to load home data', err);
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [specRes, docRes] = await Promise.all([
-          specialtyApi.getAll(),
-          doctorApi.getAll(),
-        ]);
-        if (specRes.success && specRes.data) {
-          setSpecialties(specRes.data);
-        }
-        if (docRes.success && docRes.data) {
-          setDoctors(docRes.data);
-        }
-      } catch (err) {
-        console.error('Failed to load home data', err);
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   return (
     <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 flex flex-col selection:bg-[#aa5588] selection:text-white transition-colors duration-200">
       <Navbar />
 
-      {/* 1. Hero Section - Full-Screen Hospital Banner */}
-      <section className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden">
+      {/* 1. Hero Section - Full-Bleed Hospital Banner */}
+      <section className="relative min-h-[540px] lg:min-h-[620px] max-h-[760px] flex flex-col justify-between overflow-hidden">
         <img
           src="/banner/photo_2026-09-02_21-04-07.jpg"
           alt="MundulCare Hospital Building"
@@ -114,7 +120,9 @@ export default function HomePage() {
             {/* Trust Badges */}
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/20 max-w-lg">
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white font-tabular">50+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white font-tabular">
+                  {doctors.length > 0 ? `${doctors.length}+` : 'Verified'}
+                </div>
                 <div className="text-xs sm:text-sm text-slate-300 mt-0.5">Hospital Specialists</div>
               </div>
               <div>
@@ -139,7 +147,7 @@ export default function HomePage() {
             <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-300 group-hover:text-white transition-colors">
               Explore Medical Services
             </span>
-            <div className="w-7 h-7 rounded-full bg-white/10 border border-white/25 flex items-center justify-center backdrop-blur-xs group-hover:bg-white/20 group-hover:border-white/40 transition-all animate-bounce">
+            <div className="w-7 h-7 rounded-full bg-white/10 border border-white/25 flex items-center justify-center backdrop-blur-xs group-hover:bg-white/20 group-hover:border-white/40 transition-all motion-safe:animate-bounce">
               <ChevronDown className="w-4 h-4 text-white" />
             </div>
           </a>
@@ -147,7 +155,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Patient Location Filter & Nearest Branch Recommendation */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10">
+      <section id="nearest-branch" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 scroll-mt-20">
         <NearestBranchBanner />
       </section>
 
@@ -189,9 +197,26 @@ export default function HomePage() {
               <DoctorCard key={doc.id} doctor={doc} />
             ))}
           </div>
+        ) : loadError ? (
+          <div className="text-center py-12 px-4 bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+            <p className="text-sm font-semibold text-slate-800 dark:text-white">
+              Specialist directory is taking a moment to load.
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              Our hospital directory server may be waking up. Please try again in a few seconds.
+            </p>
+            <button
+              type="button"
+              onClick={fetchData}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#aa5588] hover:bg-[#924472] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+          </div>
         ) : (
           <div className="text-center py-12 bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm">
-            No doctors found. Please ensure backend is running.
+            No specialists are currently available.
           </div>
         )}
       </section>
@@ -286,44 +311,44 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111726] shadow-xs dark:shadow-none group">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111726] shadow-xs dark:shadow-none group flex flex-col">
               <img
                 src={HOSPITAL_IMAGES.heroLobby}
                 alt="Reception & Check-In"
-                className="w-full h-48 object-cover group-hover:scale-102 transition-transform duration-200"
+                className="w-full h-48 object-cover group-hover:scale-102 transition-transform duration-200 shrink-0"
               />
-              <div className="p-5">
+              <div className="p-5 flex-1">
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm">Welcoming Reception & Check-In</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  A dedicated front-desk team greets every patient, verifies appointment details, and guides you to the right department with minimal wait time.
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Our front-desk team verifies appointments and guides you to the right department with minimal wait time.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111726] shadow-xs dark:shadow-none group">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111726] shadow-xs dark:shadow-none group flex flex-col">
               <img
                 src={HOSPITAL_IMAGES.diagnosticsLab}
                 alt="Diagnostic Labs"
-                className="w-full h-48 object-cover group-hover:scale-102 transition-transform duration-200"
+                className="w-full h-48 object-cover group-hover:scale-102 transition-transform duration-200 shrink-0"
               />
-              <div className="p-5">
+              <div className="p-5 flex-1">
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm">Rapid Diagnostics Lab</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  On-site clinical diagnostics ensuring timely evaluations and treatment decisions.
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  On-site clinical diagnostics delivering timely test results to support faster, accurate treatment decisions.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111726] shadow-xs dark:shadow-none group">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111726] shadow-xs dark:shadow-none group flex flex-col">
               <img
                 src={HOSPITAL_IMAGES.medicalCareCenter}
                 alt="Continuous Care"
-                className="w-full h-48 object-cover group-hover:scale-102 transition-transform duration-200"
+                className="w-full h-48 object-cover group-hover:scale-102 transition-transform duration-200 shrink-0"
               />
-              <div className="p-5">
+              <div className="p-5 flex-1">
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm">24/7 Coordinated Care</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  Seamless appointment scheduling, email confirmation receipts, and continuous specialist access.
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Seamless appointment scheduling, digital prescription slips, and continuous access to specialists.
                 </p>
               </div>
             </div>

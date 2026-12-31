@@ -205,16 +205,16 @@ export default function DoctorAppointmentsPage() {
   const getStatusStyle = (status: AppointmentStatus) => {
     switch (status) {
       case 'CONFIRMED':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
       case 'PENDING':
-        return 'bg-amber-50 text-amber-700 border-amber-200';
+        return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-900/60';
       case 'COMPLETED':
-        return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        return 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60';
       case 'CANCELLED':
       case 'REJECTED':
-        return 'bg-rose-50 text-rose-700 border-rose-200';
+        return 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/60';
       default:
-        return 'bg-slate-100 text-slate-700 border-slate-200';
+        return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800';
     }
   };
 
@@ -223,11 +223,11 @@ export default function DoctorAppointmentsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-            <CalendarCheck className="w-6 h-6 text-[#aa5588]" />
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <CalendarCheck className="w-6 h-6 text-[#aa5588] dark:text-[#dd99bb]" />
             <span>My Appointments</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             Review, confirm, call patients, and issue digital prescriptions
           </p>
         </div>
@@ -243,24 +243,24 @@ export default function DoctorAppointmentsPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <search className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+      <search className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-2xs">
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div className="sm:col-span-5">
             <label
               htmlFor="appt-search"
-              className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
+              className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1"
             >
               Search Patient or Visit
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="appt-search"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Patient name, email, phone, #ID, or symptoms..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
               />
             </div>
           </div>
@@ -268,17 +268,17 @@ export default function DoctorAppointmentsPage() {
           <div className="sm:col-span-3">
             <label
               htmlFor="appt-status"
-              className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
+              className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1"
             >
               Status
             </label>
             <div className="relative">
-              <Filter className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Filter className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <select
                 id="appt-status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
+                className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white bg-white dark:bg-[#111726] focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
               >
                 <option value="">All Statuses</option>
                 <option value="PENDING">Pending</option>
@@ -293,7 +293,7 @@ export default function DoctorAppointmentsPage() {
           <div className="sm:col-span-3">
             <label
               htmlFor="appt-date"
-              className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
+              className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1"
             >
               Appointment Date
             </label>
@@ -302,7 +302,7 @@ export default function DoctorAppointmentsPage() {
               type="date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
             />
           </div>
 
@@ -314,7 +314,7 @@ export default function DoctorAppointmentsPage() {
                 setDateFilter('');
                 setSearchQuery('');
               }}
-              className="w-full py-2 px-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="w-full py-2 px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
             >
               Reset
             </button>
@@ -323,22 +323,22 @@ export default function DoctorAppointmentsPage() {
       </search>
 
       {/* Appointments Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+      <div className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
         {loading ? (
           <div className="py-16 text-center">
-            <Loader2 className="w-7 h-7 text-[#aa5588] animate-spin mx-auto mb-2" />
-            <p className="text-xs text-slate-500">Loading your appointments...</p>
+            <Loader2 className="w-7 h-7 text-[#aa5588] dark:text-[#dd99bb] animate-spin mx-auto mb-2" />
+            <p className="text-xs text-slate-500 dark:text-slate-400">Loading your appointments...</p>
           </div>
         ) : error ? (
           <div className="py-12 px-4 text-center">
             <AlertCircle className="w-8 h-8 text-rose-500 mx-auto mb-2" />
-            <p className="text-sm font-bold text-slate-900">{error}</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-white">{error}</p>
           </div>
         ) : appointments.length === 0 ? (
           <div className="py-16 px-4 text-center">
             <CalendarCheck className="w-10 h-10 text-slate-300 mx-auto mb-2.5" />
-            <p className="text-sm font-bold text-slate-800">No matching appointments found</p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No matching appointments found</p>
+            <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">
               Try clearing your date or status filters to see all consultations.
             </p>
           </div>
@@ -351,7 +351,7 @@ export default function DoctorAppointmentsPage() {
           >
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <tr className="bg-slate-50/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <th className="py-3.5 px-4">Patient</th>
                   <th className="py-3.5 px-4">Date &amp; Time</th>
                   <th className="py-3.5 px-4">Symptoms / Reason</th>
@@ -359,22 +359,22 @@ export default function DoctorAppointmentsPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                 {appointments.map((appt) => (
                   <tr key={appt.id} className="hover:bg-slate-50/60 transition-colors">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#fbf5f8] border border-[#edd5e3] text-[#aa5588] font-bold text-xs flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#fbf5f8] dark:bg-pink-950/40 border border-[#edd5e3] dark:border-pink-900/60 text-[#aa5588] dark:text-[#dd99bb] font-bold text-xs flex items-center justify-center shrink-0">
                           {appt.patientName ? appt.patientName.charAt(0).toUpperCase() : 'P'}
                         </div>
                         <div>
                           <Link
                             href={`/doctor/patients/${appt.patientUserId}`}
-                            className="font-bold text-slate-900 hover:text-[#aa5588] block"
+                            className="font-bold text-slate-900 dark:text-white hover:text-[#aa5588] dark:hover:text-[#dd99bb] block"
                           >
                             {appt.patientName}
                           </Link>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-slate-400 dark:text-slate-400">
                             {appt.patientPhone || appt.patientEmail}
                           </span>
                         </div>
@@ -382,19 +382,19 @@ export default function DoctorAppointmentsPage() {
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <p className="font-bold text-slate-900">{appt.appointmentDate}</p>
-                      <p className="text-[11px] text-[#aa5588] font-semibold">
+                      <p className="font-bold text-slate-900 dark:text-white">{appt.appointmentDate}</p>
+                      <p className="text-[11px] text-[#aa5588] dark:text-[#dd99bb] font-semibold">
                         {appt.startTime} - {appt.endTime}
                       </p>
                       {appt.rescheduledFromDate && (
-                        <p className="text-[10px] text-slate-400 mt-0.5">
+                        <p className="text-[10px] text-slate-400 dark:text-slate-400 mt-0.5">
                           Moved from {appt.rescheduledFromDate} ({appt.rescheduledFromStart})
                         </p>
                       )}
                     </td>
 
                     <td className="py-3.5 px-4 max-w-xs">
-                      <p className="text-slate-700 line-clamp-2">{appt.reason}</p>
+                      <p className="text-slate-700 dark:text-slate-300 line-clamp-2">{appt.reason}</p>
                       {appt.rejectionReason && (
                         <p className="text-[11px] text-rose-600 mt-1">
                           Rejected: {appt.rejectionReason}
@@ -418,7 +418,7 @@ export default function DoctorAppointmentsPage() {
                         </span>
                         {appt.queueNumber && (
                           <div>
-                            <span className="font-mono text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md inline-block">
+                            <span className="font-mono text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 px-2 py-0.5 rounded-md inline-block">
                               {appt.queueNumber} · {appt.queueStatus || 'WAITING'}
                             </span>
                           </div>
@@ -432,7 +432,7 @@ export default function DoctorAppointmentsPage() {
                           type="button"
                           onClick={() => setSelectedAppt(appt)}
                           title="View Details"
-                          className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                         </button>
@@ -451,7 +451,7 @@ export default function DoctorAppointmentsPage() {
                             <button
                               type="button"
                               onClick={() => openActionModal('REJECT', appt)}
-                              className="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-700 dark:text-rose-300 font-semibold inline-flex items-center gap-1 cursor-pointer"
                             >
                               <X className="w-3.5 h-3.5" />
                               <span>Reject</span>
@@ -503,7 +503,7 @@ export default function DoctorAppointmentsPage() {
                           <button
                             type="button"
                             onClick={() => setPrescriptionSlipAppt(appt)}
-                            className="px-2.5 py-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 hover:bg-purple-100 font-bold inline-flex items-center gap-1 cursor-pointer"
                             title="View / Print Digital Prescription Slip"
                           >
                             <FileText className="w-3.5 h-3.5" />
@@ -517,7 +517,7 @@ export default function DoctorAppointmentsPage() {
                               type="button"
                               onClick={() => openActionModal('RESCHEDULE', appt)}
                               title="Reschedule"
-                              className="p-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
                             >
                               <CalendarClock className="w-3.5 h-3.5" />
                             </button>
@@ -525,7 +525,7 @@ export default function DoctorAppointmentsPage() {
                               type="button"
                               onClick={() => openActionModal('CANCEL', appt)}
                               title="Cancel Appointment"
-                              className="p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900/60 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                             >
                               <Ban className="w-3.5 h-3.5" />
                             </button>
@@ -537,14 +537,14 @@ export default function DoctorAppointmentsPage() {
                             <Link
                               href={`/doctor/records?patientUserId=${appt.patientUserId}&appointmentId=${appt.id}`}
                               title="Clinical Record"
-                              className="p-1.5 rounded-lg border border-[#edd5e3] bg-[#fbf5f8] text-[#aa5588] hover:bg-[#f3e4ec]"
+                              className="p-1.5 rounded-lg border border-[#edd5e3] dark:border-pink-900/60 bg-[#fbf5f8] dark:bg-pink-950/40 text-[#aa5588] dark:text-[#dd99bb] hover:bg-[#f3e4ec]"
                             >
                               <FileText className="w-3.5 h-3.5" />
                             </Link>
                             <Link
                               href={`/doctor/prescriptions?patientUserId=${appt.patientUserId}&appointmentId=${appt.id}`}
                               title="Issue Prescription"
-                              className="p-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                              className="p-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100"
                             >
                               <Pill className="w-3.5 h-3.5" />
                             </Link>
@@ -567,61 +567,61 @@ export default function DoctorAppointmentsPage() {
           onClick={() => setSelectedAppt(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4"
+            className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 shadow-xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#aa5588]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#aa5588] dark:text-[#dd99bb]">
                   Appointment #{selectedAppt.id}
                 </span>
-                <h2 className="text-lg font-bold text-slate-900 mt-0.5">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
                   {selectedAppt.patientName}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedAppt(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50">
-                <p className="text-slate-400 font-semibold">Date</p>
-                <p className="text-slate-900 font-bold mt-0.5">{selectedAppt.appointmentDate}</p>
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p className="text-slate-400 dark:text-slate-400 font-semibold">Date</p>
+                <p className="text-slate-900 dark:text-white font-bold mt-0.5">{selectedAppt.appointmentDate}</p>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50">
-                <p className="text-slate-400 font-semibold">Time Slot</p>
-                <p className="text-slate-900 font-bold mt-0.5">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p className="text-slate-400 dark:text-slate-400 font-semibold">Time Slot</p>
+                <p className="text-slate-900 dark:text-white font-bold mt-0.5">
                   {selectedAppt.startTime} - {selectedAppt.endTime}
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50">
-                <p className="text-slate-400 font-semibold">Patient Email</p>
-                <p className="text-slate-900 font-medium mt-0.5 truncate">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p className="text-slate-400 dark:text-slate-400 font-semibold">Patient Email</p>
+                <p className="text-slate-900 dark:text-white font-medium mt-0.5 truncate">
                   {selectedAppt.patientEmail}
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50">
-                <p className="text-slate-400 font-semibold">Patient Phone</p>
-                <p className="text-slate-900 font-medium mt-0.5">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p className="text-slate-400 dark:text-slate-400 font-semibold">Patient Phone</p>
+                <p className="text-slate-900 dark:text-white font-medium mt-0.5">
                   {selectedAppt.patientPhone || 'Not provided'}
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 text-xs space-y-1">
-              <p className="text-slate-400 font-semibold">Reason / Presenting Symptoms</p>
-              <p className="text-slate-800 leading-relaxed">{selectedAppt.reason}</p>
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 text-xs space-y-1">
+              <p className="text-slate-400 dark:text-slate-400 font-semibold">Reason / Presenting Symptoms</p>
+              <p className="text-slate-800 dark:text-slate-100 leading-relaxed">{selectedAppt.reason}</p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <Link
                 href={`/doctor/patients/${selectedAppt.patientUserId}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#aa5588] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#aa5588] dark:text-[#dd99bb] hover:underline"
               >
                 <User className="w-3.5 h-3.5" />
                 <span>Open Full Patient Chart</span>
@@ -645,11 +645,11 @@ export default function DoctorAppointmentsPage() {
           onClick={() => setActionModal(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl"
+            className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 {actionModal.type === 'REJECT' && 'Reject Appointment Request'}
                 {actionModal.type === 'CANCEL' && 'Cancel Appointment'}
                 {actionModal.type === 'RESCHEDULE' && 'Reschedule Appointment'}
@@ -657,19 +657,19 @@ export default function DoctorAppointmentsPage() {
               <button
                 type="button"
                 onClick={() => setActionModal(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 mb-4">
-              Patient: <span className="font-bold text-slate-800">{actionModal.appt.patientName}</span> (
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              Patient: <span className="font-bold text-slate-800 dark:text-slate-100">{actionModal.appt.patientName}</span> (
               {actionModal.appt.appointmentDate} at {actionModal.appt.startTime})
             </p>
 
             {modalError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+              <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300">
                 {modalError}
               </div>
             )}
@@ -680,7 +680,7 @@ export default function DoctorAppointmentsPage() {
                   <div>
                     <label
                       htmlFor="resched-date"
-                      className="block text-xs font-semibold text-slate-700 mb-1"
+                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
                     >
                       New Date *
                     </label>
@@ -690,14 +690,14 @@ export default function DoctorAppointmentsPage() {
                       required
                       value={rescheduleDate}
                       onChange={(e) => setRescheduleDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label
                         htmlFor="resched-start"
-                        className="block text-xs font-semibold text-slate-700 mb-1"
+                        className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
                       >
                         Start Time *
                       </label>
@@ -707,13 +707,13 @@ export default function DoctorAppointmentsPage() {
                         required
                         value={rescheduleStart}
                         onChange={(e) => setRescheduleStart(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="resched-end"
-                        className="block text-xs font-semibold text-slate-700 mb-1"
+                        className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
                       >
                         End Time *
                       </label>
@@ -723,7 +723,7 @@ export default function DoctorAppointmentsPage() {
                         required
                         value={rescheduleEnd}
                         onChange={(e) => setRescheduleEnd(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white"
                       />
                     </div>
                   </div>
@@ -733,7 +733,7 @@ export default function DoctorAppointmentsPage() {
               <div>
                 <label
                   htmlFor="action-reason"
-                  className="block text-xs font-semibold text-slate-700 mb-1"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
                 >
                   {actionModal.type === 'RESCHEDULE' ? 'Note to Patient (optional)' : 'Reason *'}
                 </label>
@@ -744,7 +744,7 @@ export default function DoctorAppointmentsPage() {
                   value={reasonInput}
                   onChange={(e) => setReasonInput(e.target.value)}
                   placeholder="Provide a clear clinical or scheduling reason for the patient..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#aa5588]/20 focus:border-[#aa5588]"
                 />
               </div>
 
@@ -752,7 +752,7 @@ export default function DoctorAppointmentsPage() {
                 <button
                   type="button"
                   onClick={() => setActionModal(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
                 >
                   Cancel
                 </button>

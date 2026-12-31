@@ -36,6 +36,12 @@ export default function AdminSidebar() {
   const [activeBranchFilter, setActiveBranchFilter, scopeInfo] = useAdminBranchFilter();
 
   useEffect(() => {
+    const handleToggle = () => setMobileOpen((prev) => !prev);
+    window.addEventListener('mundulcare:toggle-admin-sidebar', handleToggle);
+    return () => window.removeEventListener('mundulcare:toggle-admin-sidebar', handleToggle);
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     userApi
       .getMyProfile()
@@ -190,18 +196,6 @@ export default function AdminSidebar() {
 
   return (
     <>
-      {/* Mobile Toggle Button */}
-      <div className="lg:hidden fixed bottom-4 right-4 z-50">
-        <button
-          type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="w-12 h-12 rounded-full bg-[#6D28D9] text-white flex items-center justify-center shadow-lg cursor-pointer"
-          aria-label="Toggle Navigation"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:flex w-64 bg-white dark:bg-[#0B0F19] min-h-[calc(100vh-64px)] flex-col border-r border-slate-200 dark:border-slate-800 shrink-0 select-none transition-colors duration-150">
         {sidebarContent}
@@ -211,7 +205,18 @@ export default function AdminSidebar() {
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex">
           <div className="w-64 bg-white dark:bg-[#0B0F19] h-full border-r border-slate-200 dark:border-slate-800 flex flex-col animate-in slide-in-from-left duration-200">
-            {sidebarContent}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">Admin Menu</span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close Admin Navigation"
+                className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">{sidebarContent}</div>
           </div>
           <div className="flex-1" onClick={() => setMobileOpen(false)} />
         </div>

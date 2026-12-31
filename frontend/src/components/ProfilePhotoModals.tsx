@@ -119,20 +119,20 @@ export function ProfilePhotoViewerModal({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...LIGHT_DISMISS_DIALOG_PROPS}
-      className="m-auto w-full max-w-lg rounded-3xl bg-white p-0 shadow-2xl border border-slate-200/90 text-slate-900 overflow-hidden focus:outline-none"
+      className="m-auto w-full max-w-lg rounded-3xl bg-white dark:bg-[#111726] p-0 shadow-2xl border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-white overflow-hidden focus:outline-none"
     >
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <h2 id={titleId} className="text-base font-bold text-slate-900">
+          <h2 id={titleId} className="text-base font-bold text-slate-900 dark:text-white">
             {title}
           </h2>
-          {userName && <p className="text-xs text-slate-500">{userName}</p>}
+          {userName && <p className="text-xs text-slate-500 dark:text-slate-400">{userName}</p>}
         </div>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Close photo viewer"
-          className="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="p-2 rounded-full text-slate-400 dark:text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -148,11 +148,11 @@ export function ProfilePhotoViewerModal({
         )}
       </div>
 
-      <div className="px-6 py-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-6 py-4 bg-white dark:bg-[#111726] border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={handleDownload}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
         >
           <Download className="w-4 h-4" />
           <span>Download</span>
@@ -165,7 +165,7 @@ export function ProfilePhotoViewerModal({
               dialogRef.current?.close();
               onSelectNewFile();
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 transition-colors cursor-pointer"
           >
             <Upload className="w-4 h-4" />
             <span>Change Photo</span>
@@ -529,15 +529,15 @@ export function ProfilePhotoEditorModal({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...LIGHT_DISMISS_DIALOG_PROPS}
-      className="m-auto w-full max-w-xl rounded-3xl bg-white p-0 shadow-2xl border border-slate-200/90 text-slate-900 overflow-hidden focus:outline-none"
+      className="m-auto w-full max-w-xl rounded-3xl bg-white dark:bg-[#111726] p-0 shadow-2xl border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-white overflow-hidden focus:outline-none"
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <h2 id={titleId} className="text-base font-bold text-slate-900">
+          <h2 id={titleId} className="text-base font-bold text-slate-900 dark:text-white">
             {title}
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Drag to reposition, pinch or scroll to zoom, and fine-tune appearance
           </p>
         </div>
@@ -546,7 +546,7 @@ export function ProfilePhotoEditorModal({
           disabled={saving}
           onClick={() => dialogRef.current?.close()}
           aria-label="Close photo editor"
-          className="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+          className="p-2 rounded-full text-slate-400 dark:text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer disabled:opacity-50"
         >
           <X className="w-5 h-5" />
         </button>
@@ -555,8 +555,8 @@ export function ProfilePhotoEditorModal({
       {/* Main Editor Body */}
       <div className="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
         {loadError ? (
-          <div className="rounded-2xl bg-amber-50 border border-amber-200 p-6 text-center space-y-3">
-            <p className="text-sm text-amber-800 font-medium">{loadError}</p>
+          <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 p-6 text-center space-y-3">
+            <p className="text-sm text-amber-800 dark:text-amber-300 font-medium">{loadError}</p>
             <button
               type="button"
               onClick={onSelectAnotherFile}
@@ -573,7 +573,7 @@ export function ProfilePhotoEditorModal({
         ) : (
           <>
             {/* Interactive Canvas Viewport */}
-            <div className="relative mx-auto w-72 h-72 sm:w-80 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 shadow-inner border border-slate-200 select-none">
+            <div className="relative mx-auto w-72 h-72 sm:w-80 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 shadow-inner border border-slate-200 dark:border-slate-800 select-none">
               <canvas
                 ref={canvasRef}
                 width={CANVAS_SIZE}
@@ -594,17 +594,17 @@ export function ProfilePhotoEditorModal({
             </div>
 
             {/* Mode Tabs: Crop & Transform vs Adjustments */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div className="inline-flex p-1 rounded-xl bg-slate-100">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
                 <button
                   type="button"
                   onClick={() => setActiveTab('crop')}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     activeTab === 'crop'
                       ? isPurple
-                        ? 'bg-white text-[#6D28D9] shadow-2xs'
-                        : 'bg-white text-[#aa5588] shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-[#111726] text-[#6D28D9] shadow-2xs'
+                        : 'bg-white dark:bg-[#111726] text-[#aa5588] dark:text-[#dd99bb] shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Crop className="w-3.5 h-3.5" />
@@ -616,9 +616,9 @@ export function ProfilePhotoEditorModal({
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     activeTab === 'adjust'
                       ? isPurple
-                        ? 'bg-white text-[#6D28D9] shadow-2xs'
-                        : 'bg-white text-[#aa5588] shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-[#111726] text-[#6D28D9] shadow-2xs'
+                        : 'bg-white dark:bg-[#111726] text-[#aa5588] dark:text-[#dd99bb] shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Sliders className="w-3.5 h-3.5" />
@@ -629,7 +629,7 @@ export function ProfilePhotoEditorModal({
               <button
                 type="button"
                 onClick={resetEdits}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -641,8 +641,8 @@ export function ProfilePhotoEditorModal({
                 {/* Zoom Control */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-700">Zoom</span>
-                    <span className="font-semibold text-slate-500 font-tabular">
+                    <span className="font-bold text-slate-700 dark:text-slate-300">Zoom</span>
+                    <span className="font-semibold text-slate-500 dark:text-slate-400 font-tabular">
                       {Math.round(zoom * 100)}%
                     </span>
                   </div>
@@ -651,7 +651,7 @@ export function ProfilePhotoEditorModal({
                       type="button"
                       onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(2))))}
                       aria-label="Zoom out"
-                      className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
                     >
                       <ZoomOut className="w-4 h-4" />
                     </button>
@@ -671,7 +671,7 @@ export function ProfilePhotoEditorModal({
                       type="button"
                       onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
                       aria-label="Zoom in"
-                      className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
                     >
                       <ZoomIn className="w-4 h-4" />
                     </button>
@@ -681,8 +681,8 @@ export function ProfilePhotoEditorModal({
                 {/* Straighten / Fine Rotation Slider */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-700">Rotation</span>
-                    <span className="font-semibold text-slate-500 font-tabular">{rotation}°</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-300">Rotation</span>
+                    <span className="font-semibold text-slate-500 dark:text-slate-400 font-tabular">{rotation}°</span>
                   </div>
                   <input
                     type="range"
@@ -703,20 +703,20 @@ export function ProfilePhotoEditorModal({
                   <button
                     type="button"
                     onClick={() => setRotation((r) => ((r - 90 + 180) % 360) - 180)}
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
                   >
                     <RotateCcw
-                      className={`w-3.5 h-3.5 ${isPurple ? 'text-[#6D28D9]' : 'text-[#aa5588]'}`}
+                      className={`w-3.5 h-3.5 ${isPurple ? 'text-[#6D28D9]' : 'text-[#aa5588] dark:text-[#dd99bb]'}`}
                     />
                     <span>-90°</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setRotation((r) => ((r + 90 + 180) % 360) - 180)}
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
                   >
                     <RotateCw
-                      className={`w-3.5 h-3.5 ${isPurple ? 'text-[#6D28D9]' : 'text-[#aa5588]'}`}
+                      className={`w-3.5 h-3.5 ${isPurple ? 'text-[#6D28D9]' : 'text-[#aa5588] dark:text-[#dd99bb]'}`}
                     />
                     <span>+90°</span>
                   </button>
@@ -727,8 +727,8 @@ export function ProfilePhotoEditorModal({
                       flipH
                         ? isPurple
                           ? 'bg-[#f5f3ff] border-[#ddd6fe] text-[#6D28D9]'
-                          : 'bg-[#fbf5f8] border-[#edd5e3] text-[#aa5588]'
-                        : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                          : 'bg-[#fbf5f8] dark:bg-pink-950/40 border-[#edd5e3] dark:border-pink-900/60 text-[#aa5588] dark:text-[#dd99bb]'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <FlipHorizontal className="w-3.5 h-3.5" />
@@ -741,8 +741,8 @@ export function ProfilePhotoEditorModal({
                       flipV
                         ? isPurple
                           ? 'bg-[#f5f3ff] border-[#ddd6fe] text-[#6D28D9]'
-                          : 'bg-[#fbf5f8] border-[#edd5e3] text-[#aa5588]'
-                        : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                          : 'bg-[#fbf5f8] dark:bg-pink-950/40 border-[#edd5e3] dark:border-pink-900/60 text-[#aa5588] dark:text-[#dd99bb]'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <FlipVertical className="w-3.5 h-3.5" />
@@ -754,10 +754,10 @@ export function ProfilePhotoEditorModal({
               <div className="space-y-4">
                 {/* Filter Presets */}
                 <div>
-                  <span className="block text-xs font-bold text-slate-700 mb-2">
+                  <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                     <Sparkles
                       className={`w-3.5 h-3.5 inline mr-1 ${
-                        isPurple ? 'text-[#6D28D9]' : 'text-[#aa5588]'
+                        isPurple ? 'text-[#6D28D9]' : 'text-[#aa5588] dark:text-[#dd99bb]'
                       }`}
                     />
                     Quick Presets
@@ -778,7 +778,7 @@ export function ProfilePhotoEditorModal({
                         className={`py-1.5 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer ${
                           isPurple
                             ? 'hover:border-[#ddd6fe] hover:bg-[#f5f3ff] hover:text-[#6D28D9]'
-                            : 'hover:border-[#edd5e3] hover:bg-[#fbf5f8] hover:text-[#aa5588]'
+                            : 'hover:border-[#edd5e3] hover:bg-[#fbf5f8] dark:hover:bg-pink-950/40 hover:text-[#aa5588] dark:hover:text-[#dd99bb]'
                         }`}
                       >
                         {preset.label}
@@ -790,8 +790,8 @@ export function ProfilePhotoEditorModal({
                 {/* Brightness */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="font-bold text-slate-700">Brightness</span>
-                    <span className="text-slate-500 font-semibold font-tabular">{brightness}%</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-300">Brightness</span>
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold font-tabular">{brightness}%</span>
                   </div>
                   <input
                     type="range"
@@ -809,8 +809,8 @@ export function ProfilePhotoEditorModal({
                 {/* Contrast */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="font-bold text-slate-700">Contrast</span>
-                    <span className="text-slate-500 font-semibold font-tabular">{contrast}%</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-300">Contrast</span>
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold font-tabular">{contrast}%</span>
                   </div>
                   <input
                     type="range"
@@ -828,8 +828,8 @@ export function ProfilePhotoEditorModal({
                 {/* Saturation */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="font-bold text-slate-700">Saturation</span>
-                    <span className="text-slate-500 font-semibold font-tabular">{saturation}%</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-300">Saturation</span>
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold font-tabular">{saturation}%</span>
                   </div>
                   <input
                     type="range"
@@ -850,12 +850,12 @@ export function ProfilePhotoEditorModal({
       </div>
 
       {/* Footer Actions */}
-      <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+      <div className="px-6 py-4 bg-slate-50 dark:bg-slate-900/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
         <button
           type="button"
           disabled={saving}
           onClick={onSelectAnotherFile}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 transition-colors cursor-pointer disabled:opacity-50"
         >
           <Upload className="w-3.5 h-3.5" />
           <span>Choose Another File</span>
@@ -866,7 +866,7 @@ export function ProfilePhotoEditorModal({
             type="button"
             disabled={saving}
             onClick={() => dialogRef.current?.close()}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 transition-colors cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>

@@ -91,6 +91,15 @@ body {
   animation: ai-shimmer-sweep 3.5s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ai-card-float,
+  .ai-card-shadow,
+  .ai-card-glow,
+  .ai-shimmer {
+    animation: none;
+  }
+}
+
 /* Native modal dialog scroll containment & backdrop styling */
 dialog:modal {
   overscroll-behavior: contain;

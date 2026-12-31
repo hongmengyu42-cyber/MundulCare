@@ -111,10 +111,12 @@ export default function GoogleSignInButton() {
     }
 
     if (buttonRef.current.childElementCount === 0) {
+      const containerWidth = buttonRef.current.parentElement?.clientWidth || 320;
+      const responsiveWidth = Math.min(320, Math.max(220, containerWidth));
       window.google.accounts.id.renderButton(buttonRef.current, {
         theme: 'outline',
         size: 'large',
-        width: 320,
+        width: responsiveWidth,
         text: 'continue_with',
       });
     }
@@ -155,7 +157,7 @@ export default function GoogleSignInButton() {
       />
       <div className="flex items-center gap-3 my-5">
         <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
-        <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">or</span>
+        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">or</span>
         <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
       </div>
       {error && (
@@ -170,7 +172,7 @@ export default function GoogleSignInButton() {
           <span>Signing in with Google...</span>
         </div>
       )}
-      <div className="flex justify-center min-h-[40px]">
+      <div className="w-full overflow-hidden flex justify-center min-h-[40px]">
         <div ref={buttonRef} />
       </div>
     </>

@@ -156,7 +156,7 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
         onClick={handleToggle}
         aria-label="Open notifications"
         aria-expanded={open}
-        className="relative p-2 rounded-full text-slate-600 hover:text-[#aa5588] hover:bg-[#fbf5f8] border border-transparent hover:border-[#edd5e3] transition-all cursor-pointer"
+        className="relative p-2 rounded-full text-slate-600 dark:text-slate-300 hover:text-[#aa5588] dark:hover:text-[#dd99bb] hover:bg-[#fbf5f8] dark:hover:bg-slate-800/80 border border-transparent hover:border-[#edd5e3] dark:hover:border-slate-700 transition-all cursor-pointer"
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
@@ -167,14 +167,14 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200/90 shadow-xl z-50 overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
-          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl z-50 overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
+          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-[#0B0F19]/80">
             <div className="flex items-center gap-2">
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                 Notifications
               </h3>
               {unreadCount > 0 && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fbf5f8] text-[#aa5588] border border-[#edd5e3]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fbf5f8] dark:bg-pink-950/50 text-[#aa5588] dark:text-[#dd99bb] border border-[#edd5e3] dark:border-pink-900/60">
                   {unreadCount} new
                 </span>
               )}
@@ -183,7 +183,7 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
               <button
                 type="button"
                 onClick={handleMarkAllRead}
-                className="text-[11px] font-semibold text-[#aa5588] hover:text-[#924472] inline-flex items-center gap-1 cursor-pointer"
+                className="text-[11px] font-semibold text-[#aa5588] dark:text-[#dd99bb] hover:text-[#924472] dark:hover:text-[#f3c5dc] inline-flex items-center gap-1 cursor-pointer"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Mark all read</span>
@@ -191,16 +191,16 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
             {loading ? (
-              <div className="py-8 text-center text-xs text-slate-400">
+              <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
                 Loading notifications...
               </div>
             ) : notifications.length === 0 ? (
               <div className="py-8 px-4 text-center">
-                <Bell className="w-7 h-7 text-slate-300 mx-auto mb-2" />
-                <p className="text-xs font-semibold text-slate-600">All caught up</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <Bell className="w-7 h-7 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">All caught up</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   You have no notifications right now.
                 </p>
               </div>
@@ -210,11 +210,11 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
                   key={item.id}
                   type="button"
                   onClick={() => handleItemClick(item)}
-                  className={`w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
-                    !item.isRead ? 'bg-[#fbf5f8]/50' : ''
+                  className={`w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer ${
+                    !item.isRead ? 'bg-[#fbf5f8]/50 dark:bg-pink-950/20' : ''
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                  <div className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                     {getIcon(item.type)}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -222,20 +222,20 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
                       <p
                         className={`text-xs truncate ${
                           !item.isRead
-                            ? 'font-bold text-slate-900'
-                            : 'font-semibold text-slate-700'
+                            ? 'font-bold text-slate-900 dark:text-white'
+                            : 'font-semibold text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         {item.title}
                       </p>
                       {!item.isRead && (
-                        <span className="w-2 h-2 rounded-full bg-[#aa5588] shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-[#aa5588] dark:bg-[#dd99bb] shrink-0" />
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5 leading-relaxed">
                       {item.message}
                     </p>
-                    <p className="text-[10px] text-slate-400 mt-1 inline-flex items-center gap-1">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 inline-flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       <span>{item.createdAt}</span>
                     </p>
@@ -246,11 +246,11 @@ export default function NotificationBell({ viewAllHref }: NotificationBellProps)
           </div>
 
           {viewAllHref && (
-            <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/50 text-center">
+            <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0B0F19]/60 text-center">
               <Link
                 href={viewAllHref}
                 onClick={() => setOpen(false)}
-                className="text-xs font-semibold text-[#aa5588] hover:text-[#924472]"
+                className="text-xs font-semibold text-[#aa5588] dark:text-[#dd99bb] hover:text-[#924472] dark:hover:text-[#f3c5dc]"
               >
                 View all notifications &rarr;
               </Link>

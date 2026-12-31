@@ -149,8 +149,8 @@ export default function DoctorProfilePage() {
   if (loading || !profile) {
     return (
       <div className="py-16 text-center">
-        <Loader2 className="w-7 h-7 text-[#aa5588] animate-spin mx-auto mb-2" />
-        <p className="text-xs text-slate-500">Loading your physician profile...</p>
+        <Loader2 className="w-7 h-7 text-[#aa5588] dark:text-[#dd99bb] animate-spin mx-auto mb-2" />
+        <p className="text-xs text-slate-500 dark:text-slate-400">Loading your physician profile...</p>
       </div>
     );
   }
@@ -158,24 +158,24 @@ export default function DoctorProfilePage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-          <UserCircle className="w-6 h-6 text-[#aa5588]" />
+        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+          <UserCircle className="w-6 h-6 text-[#aa5588] dark:text-[#dd99bb]" />
           <span>My Physician Profile</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
           View your hospital-verified credentials and update your personal clinical information
         </p>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -184,7 +184,7 @@ export default function DoctorProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Avatar + Read-Only Hospital Credentials */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs flex flex-col items-center text-center">
+          <div className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-2xs flex flex-col items-center text-center">
             <div className="relative group">
               <button
                 type="button"
@@ -193,7 +193,7 @@ export default function DoctorProfilePage() {
                     ? setViewerOpen(true)
                     : fileInputRef.current?.click()
                 }
-                className="w-28 h-28 rounded-full bg-[#fbf5f8] border-2 border-[#edd5e3] text-[#aa5588] font-extrabold text-3xl flex items-center justify-center overflow-hidden shadow-md cursor-pointer"
+                className="w-28 h-28 rounded-full bg-[#fbf5f8] dark:bg-pink-950/40 border-2 border-[#edd5e3] dark:border-pink-900/60 text-[#aa5588] dark:text-[#dd99bb] font-extrabold text-3xl flex items-center justify-center overflow-hidden shadow-md cursor-pointer"
               >
                 {profile.profileImage ? (
                   <img
@@ -222,14 +222,14 @@ export default function DoctorProfilePage() {
               />
             </div>
 
-            <h2 className="text-lg font-extrabold text-slate-900 mt-4">{profile.name}</h2>
-            <p className="text-xs text-slate-500">{profile.email}</p>
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white mt-4">{profile.name}</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{profile.email}</p>
 
             <div className="flex flex-wrap justify-center gap-1.5 mt-3">
               {profile.specialties.map((s) => (
                 <span
                   key={s.id}
-                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#fbf5f8] text-[#aa5588] border border-[#edd5e3]"
+                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#fbf5f8] dark:bg-pink-950/40 text-[#aa5588] dark:text-[#dd99bb] border border-[#edd5e3] dark:border-pink-900/60"
                 >
                   {s.name}
                 </span>
@@ -241,7 +241,7 @@ export default function DoctorProfilePage() {
                 <button
                   type="button"
                   onClick={() => setViewerOpen(true)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
                 >
                   View / Crop Photo
                 </button>
@@ -249,7 +249,7 @@ export default function DoctorProfilePage() {
                   type="button"
                   disabled={uploadingPhoto}
                   onClick={handleDeletePhoto}
-                  className="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/60 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Remove</span>
@@ -259,35 +259,35 @@ export default function DoctorProfilePage() {
           </div>
 
           {/* Read-Only Hospital-Controlled Credentials */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3 text-xs">
-            <div className="flex items-center gap-2 text-slate-800 font-bold uppercase tracking-wider text-[11px]">
-              <ShieldCheck className="w-4 h-4 text-[#aa5588]" />
+          <div className="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-2xs space-y-3 text-xs">
+            <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-bold uppercase tracking-wider text-[11px]">
+              <ShieldCheck className="w-4 h-4 text-[#aa5588] dark:text-[#dd99bb]" />
               <span>Administrator-Verified Credentials (Read-Only)</span>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               <div className="py-2.5 flex justify-between">
-                <span className="text-slate-500">Medical License Number</span>
-                <span className="font-bold text-slate-900">{profile.licenseNumber}</span>
+                <span className="text-slate-500 dark:text-slate-400">Medical License Number</span>
+                <span className="font-bold text-slate-900 dark:text-white">{profile.licenseNumber}</span>
               </div>
               <div className="py-2.5 flex justify-between">
-                <span className="text-slate-500">Department / Specialization</span>
-                <span className="font-bold text-slate-900">
+                <span className="text-slate-500 dark:text-slate-400">Department / Specialization</span>
+                <span className="font-bold text-slate-900 dark:text-white">
                   {profile.specialties.map((s) => s.name).join(', ')}
                 </span>
               </div>
               <div className="py-2.5 flex justify-between">
-                <span className="text-slate-500">Clinical Experience</span>
-                <span className="font-bold text-slate-900">{profile.experienceYears} Years</span>
+                <span className="text-slate-500 dark:text-slate-400">Clinical Experience</span>
+                <span className="font-bold text-slate-900 dark:text-white">{profile.experienceYears} Years</span>
               </div>
               <div className="py-2.5 flex justify-between">
-                <span className="text-slate-500">Consultation Fee</span>
-                <span className="font-bold text-slate-900">
+                <span className="text-slate-500 dark:text-slate-400">Consultation Fee</span>
+                <span className="font-bold text-slate-900 dark:text-white">
                   ${profile.consultationFee.toFixed(2)} USD
                 </span>
               </div>
               <div className="py-2.5 flex justify-between">
-                <span className="text-slate-500">Account Status</span>
+                <span className="text-slate-500 dark:text-slate-400">Account Status</span>
                 <span
                   className={`font-bold ${
                     profile.isActive ? 'text-emerald-600' : 'text-rose-600'
@@ -303,21 +303,21 @@ export default function DoctorProfilePage() {
         {/* Right: Editable Personal & Clinical Information */}
         <form
           onSubmit={handleSave}
-          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs space-y-4 text-xs"
+          className="lg:col-span-7 bg-white dark:bg-[#111726] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-2xs space-y-4 text-xs"
         >
-          <div className="border-b border-slate-100 pb-3">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#aa5588]" />
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#aa5588] dark:text-[#dd99bb]" />
               <span>Editable Personal &amp; Clinical Details</span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Update your phone, gender, qualifications, biography, and clinic room location
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="prof-phone" className="block font-semibold text-slate-700 mb-1">
+              <label htmlFor="prof-phone" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Phone Number
               </label>
               <input
@@ -326,12 +326,12 @@ export default function DoctorProfilePage() {
                 value={form.phone || ''}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="+855 12 345 678"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-900"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
-              <label htmlFor="prof-gender" className="block font-semibold text-slate-700 mb-1">
+              <label htmlFor="prof-gender" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Gender
               </label>
               <select
@@ -340,7 +340,7 @@ export default function DoctorProfilePage() {
                 onChange={(e) =>
                   setForm({ ...form, gender: (e.target.value as Gender) || undefined })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] text-slate-900 dark:text-white"
               >
                 <option value="">Select gender...</option>
                 <option value="MALE">Male</option>
@@ -351,24 +351,24 @@ export default function DoctorProfilePage() {
           </div>
 
           <div>
-            <label htmlFor="prof-address" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="prof-address" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Consultation Room / Clinic Address
             </label>
             <div className="relative">
-              <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Building2 className="w-4 h-4 text-slate-400 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="prof-address"
                 type="text"
                 value={form.address || ''}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
                 placeholder="e.g. Room 301, Cardiology Wing, Building A"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-900"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="prof-qual" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="prof-qual" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Academic Qualifications &amp; Board Certifications
             </label>
             <textarea
@@ -377,12 +377,12 @@ export default function DoctorProfilePage() {
               value={form.qualifications || ''}
               onChange={(e) => setForm({ ...form, qualifications: e.target.value })}
               placeholder="e.g. MD, Fellowship in Interventional Cardiology..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-900"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
             />
           </div>
 
           <div>
-            <label htmlFor="prof-bio" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="prof-bio" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Professional Biography &amp; Clinical Focus
             </label>
             <textarea
@@ -391,11 +391,11 @@ export default function DoctorProfilePage() {
               value={form.bio || ''}
               onChange={(e) => setForm({ ...form, bio: e.target.value })}
               placeholder="Describe your clinical background and areas of expertise..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-900"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
             />
           </div>
 
-          <div className="flex justify-end pt-3 border-t border-slate-100">
+          <div className="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
             <button
               type="submit"
               disabled={saving}

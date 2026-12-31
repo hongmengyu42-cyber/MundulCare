@@ -107,9 +107,9 @@ export default function Navbar() {
           {isAuthenticated && (
             <Link
               href="/my-appointments"
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ml-1 ${
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ml-1 ${
                 pathname === '/my-appointments'
-                  ? 'text-[#aa5588] dark:text-[#dd99bb] bg-[#fbf5f8] dark:bg-pink-950/40 font-bold border border-[#edd5e3] dark:border-pink-900/60'
+                  ? 'text-[#aa5588] dark:text-[#dd99bb] bg-[#fbf5f8] dark:bg-pink-950/40 font-semibold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-[#aa5588] dark:hover:text-[#dd99bb] hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
               }`}
             >
@@ -282,6 +282,12 @@ export default function Navbar() {
         {/* Mobile Hamburger Button */}
         <div className="flex md:hidden items-center gap-2">
           <ThemeToggle variant="icon" />
+
+          {isAuthenticated && user && (
+            <NotificationBell
+              viewAllHref={isDoctor ? '/doctor/notifications' : '/my-appointments'}
+            />
+          )}
 
           {isAuthenticated && user && (
             <Link

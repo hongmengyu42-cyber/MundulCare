@@ -108,10 +108,10 @@ export default function DoctorConsultationModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#111726] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 dark:bg-[#0B0F19] text-white border-b border-slate-800">
           <div className="flex items-center gap-2">
             <Stethoscope className="w-5 h-5 text-[#dd99bb]" />
             <span className="font-bold text-sm tracking-wide">Complete Consultation & Issue Prescription</span>
@@ -127,23 +127,23 @@ export default function DoctorConsultationModal({
 
         <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
           {/* Patient Banner */}
-          <div className="p-4 rounded-2xl bg-[#fbf5f8] border border-[#edd5e3] flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-[#fbf5f8] dark:bg-pink-950/30 border border-[#edd5e3] dark:border-pink-900/60 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#aa5588]">Patient Consultation</span>
-              <h3 className="font-bold text-slate-900 text-base">{appointment.patientName}</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#aa5588] dark:text-[#dd99bb]">Patient Consultation</span>
+              <h3 className="font-bold text-slate-900 dark:text-white text-base">{appointment.patientName}</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Visit Date: {appointment.appointmentDate} · {appointment.startTime} - {appointment.endTime}
               </p>
             </div>
             {appointment.queueNumber && (
-              <span className="px-3 py-1.5 rounded-xl bg-white border border-[#edd5e3] font-mono font-black text-sm text-[#aa5588] shadow-2xs">
+              <span className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#edd5e3] dark:border-pink-900/60 font-mono font-black text-sm text-[#aa5588] dark:text-[#dd99bb] shadow-2xs">
                 Ticket: {appointment.queueNumber}
               </span>
             )}
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2">
+            <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
               <span>{error}</span>
             </div>
@@ -151,7 +151,7 @@ export default function DoctorConsultationModal({
 
           {/* Diagnosis */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
               Clinical Diagnosis <span className="text-rose-500">*</span>
             </label>
             <input
@@ -160,13 +160,13 @@ export default function DoctorConsultationModal({
               placeholder="e.g. Acute Pharyngitis & Seasonal Influenza"
               value={diagnosis}
               onChange={(e) => setDiagnosis(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-hidden focus:border-[#aa5588]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs sm:text-sm focus:outline-hidden focus:border-[#aa5588]"
             />
           </div>
 
           {/* Clinical Advice / Notes */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
               Doctor Advice & Consultation Notes
             </label>
             <textarea
@@ -174,21 +174,21 @@ export default function DoctorConsultationModal({
               placeholder="Advice on rest, hydration, diet, tests to monitor, and follow-up guidance..."
               value={clinicalNotes}
               onChange={(e) => setClinicalNotes(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-hidden focus:border-[#aa5588] resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs sm:text-sm focus:outline-hidden focus:border-[#aa5588] resize-none"
             />
           </div>
 
           {/* Prescribed Medications */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                <Pill className="w-3.5 h-3.5 text-[#aa5588]" />
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Pill className="w-3.5 h-3.5 text-[#aa5588] dark:text-[#dd99bb]" />
                 <span>Prescribed Medications</span>
               </label>
               <button
                 type="button"
                 onClick={handleAddMedication}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#fbf5f8] hover:bg-[#edd5e3] text-[#aa5588] font-bold text-xs cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#fbf5f8] dark:bg-pink-950/40 hover:bg-[#edd5e3] dark:hover:bg-pink-950/70 text-[#aa5588] dark:text-[#dd99bb] font-bold text-xs cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Medicine</span>
@@ -197,8 +197,8 @@ export default function DoctorConsultationModal({
 
             {/* Quick Suggestions */}
             <div className="flex flex-wrap items-center gap-1.5 mb-3">
-              <span className="text-[11px] text-slate-400 font-semibold flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#aa5588]" />
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-[#aa5588] dark:text-[#dd99bb]" />
                 <span>Quick Add:</span>
               </span>
               {COMMON_MEDICATIONS.map((med, i) => (
@@ -206,7 +206,7 @@ export default function DoctorConsultationModal({
                   key={i}
                   type="button"
                   onClick={() => handleQuickAdd(med)}
-                  className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-medium transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-medium transition-colors cursor-pointer"
                 >
                   + {med.name}
                 </button>
@@ -218,7 +218,7 @@ export default function DoctorConsultationModal({
               {medications.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs"
+                  className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs"
                 >
                   <div className="w-full sm:w-1/3">
                     <input
@@ -226,7 +226,7 @@ export default function DoctorConsultationModal({
                       placeholder="Medication name"
                       value={item.name}
                       onChange={(e) => handleMedChange(idx, 'name', e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-semibold text-slate-900 focus:outline-hidden focus:border-[#aa5588]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold text-slate-900 dark:text-white focus:outline-hidden focus:border-[#aa5588]"
                     />
                   </div>
 
@@ -236,7 +236,7 @@ export default function DoctorConsultationModal({
                       placeholder="Dosage & Frequency"
                       value={item.frequency}
                       onChange={(e) => handleMedChange(idx, 'frequency', e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-hidden focus:border-[#aa5588]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-hidden focus:border-[#aa5588]"
                     />
                   </div>
 
@@ -246,7 +246,7 @@ export default function DoctorConsultationModal({
                       placeholder="Duration"
                       value={item.duration}
                       onChange={(e) => handleMedChange(idx, 'duration', e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-hidden focus:border-[#aa5588]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-hidden focus:border-[#aa5588]"
                     />
                   </div>
 
@@ -256,14 +256,14 @@ export default function DoctorConsultationModal({
                       placeholder="Instructions"
                       value={item.instructions || ''}
                       onChange={(e) => handleMedChange(idx, 'instructions', e.target.value)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 focus:outline-hidden focus:border-[#aa5588]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 focus:outline-hidden focus:border-[#aa5588]"
                     />
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleRemoveMedication(idx)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer self-end sm:self-center"
+                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg transition-colors cursor-pointer self-end sm:self-center"
                     title="Remove item"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -274,12 +274,12 @@ export default function DoctorConsultationModal({
           </div>
 
           {/* Footer Submit */}
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-xs transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
             >
               Cancel
             </button>

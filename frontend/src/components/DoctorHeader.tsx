@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { LogOut, User, ArrowLeft, ChevronDown, Stethoscope, Settings } from 'lucide-react';
+import { LogOut, User, ArrowLeft, ChevronDown, Stethoscope, Settings, Menu } from 'lucide-react';
 import logoImg from '../../public/logo.png';
 import { useAuth } from '@/context/AuthContext';
 import { getImageUrl } from '@/lib/imageUrl';
@@ -35,8 +35,16 @@ export default function DoctorHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-white dark:bg-[#0B0F19] border-b border-slate-200 dark:border-slate-800 h-16 px-4 sm:px-6 flex items-center justify-between shadow-2xs print:hidden">
-      {/* Left: Brand Logo & Portal Badge */}
-      <div className="flex items-center gap-3">
+      {/* Left: Mobile Drawer Trigger + Brand Logo & Portal Badge */}
+      <div className="flex items-center gap-2.5 sm:gap-3">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event('mundulcare:toggle-doctor-sidebar'))}
+          aria-label="Toggle Doctor Navigation"
+          className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
         <Link href="/doctor" className="flex items-center gap-3 group">
           <Image
             src={logoImg}

@@ -135,7 +135,8 @@ function DoctorsList() {
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer"
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -143,16 +144,16 @@ function DoctorsList() {
           </div>
 
           {/* Sort Selector with Custom Dropdown & Animated Chevron */}
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs font-semibold text-slate-400 dark:text-slate-400 flex items-center gap-1">
-              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400" />
+          <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1 shrink-0">
+              <ArrowUpDown className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               Sort:
             </span>
             <CustomSelect
               value={sortBy}
               onChange={setSortBy}
               options={SORT_OPTIONS}
-              className="w-44"
+              className="flex-1 sm:w-44"
             />
           </div>
         </div>
@@ -214,7 +215,7 @@ function DoctorsList() {
               <Search className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-800 dark:text-white">No specialists match your search</h3>
-            <p className="text-xs text-slate-400 dark:text-slate-500 mt-1 max-w-sm mx-auto">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
               Try adjusting your search terms or clearing the specialty filter.
             </p>
             <button

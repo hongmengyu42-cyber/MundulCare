@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -25,6 +25,12 @@ export default function DoctorSidebar() {
   const { logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    const handleToggle = () => setMobileOpen((prev) => !prev);
+    window.addEventListener('mundulcare:toggle-doctor-sidebar', handleToggle);
+    return () => window.removeEventListener('mundulcare:toggle-doctor-sidebar', handleToggle);
+  }, []);
+
   const navItems = [
     { name: 'Dashboard', href: '/doctor', icon: LayoutDashboard },
     { name: 'My Appointments', href: '/doctor/appointments', icon: CalendarCheck },
@@ -38,7 +44,7 @@ export default function DoctorSidebar() {
   ];
 
   const sidebarContent = (
-    <div className="h-full flex flex-col justify-between bg-white py-4">
+    <div className="h-full flex flex-col justify-between bg-white dark:bg-[#0B0F19] py-4 transition-colors duration-150">
       {/* Nav Links */}
       <nav aria-label="Doctor Portal Navigation" className="px-3 space-y-1">
         {navItems.map((item) => {
@@ -55,8 +61,8 @@ export default function DoctorSidebar() {
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                 isActive
-                  ? 'bg-[#fbf5f8] text-[#aa5588] border border-[#edd5e3] font-bold shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-[#fbf5f8] dark:bg-pink-950/40 text-[#aa5588] dark:text-[#dd99bb] border border-[#edd5e3] dark:border-pink-900/60 font-bold shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -67,10 +73,10 @@ export default function DoctorSidebar() {
       </nav>
 
       {/* Footer: Public Site & Logout */}
-      <div className="px-3 pt-4 border-t border-slate-100 space-y-1">
+      <div className="px-3 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1">
         <Link
           href="/"
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+          className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Public Website</span>
@@ -81,7 +87,7 @@ export default function DoctorSidebar() {
             setMobileOpen(false);
             logout();
           }}
-          className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>Logout</span>
@@ -92,28 +98,27 @@ export default function DoctorSidebar() {
 
   return (
     <>
-      {/* Mobile Toggle Button */}
-      <div className="lg:hidden fixed bottom-4 right-4 z-50 print:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="w-12 h-12 rounded-full bg-[#aa5588] text-white flex items-center justify-center shadow-lg cursor-pointer"
-          aria-label="Toggle Doctor Navigation"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:flex w-64 bg-white min-h-[calc(100vh-64px)] flex-col border-r border-slate-200 shrink-0 select-none print:hidden">
+      <aside className="hidden lg:flex w-64 bg-white dark:bg-[#0B0F19] min-h-[calc(100vh-64px)] flex-col border-r border-slate-200 dark:border-slate-800 shrink-0 select-none print:hidden transition-colors duration-150">
         {sidebarContent}
       </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex print:hidden">
-          <div className="w-64 bg-white h-full border-r border-slate-200 flex flex-col animate-in slide-in-from-left duration-200">
-            {sidebarContent}
+          <div className="w-64 bg-white dark:bg-[#0B0F19] h-full border-r border-slate-200 dark:border-slate-800 flex flex-col animate-in slide-in-from-left duration-200">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">Doctor Menu</span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close Doctor Navigation"
+                className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">{sidebarContent}</div>
           </div>
           <div className="flex-1" onClick={() => setMobileOpen(false)} />
         </div>

@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { LogOut, User, ArrowLeft, ChevronDown, Shield } from 'lucide-react';
+import { LogOut, User, ArrowLeft, ChevronDown, Shield, Menu } from 'lucide-react';
 import logoImg from '../../public/logo.png';
 import { useAuth } from '@/context/AuthContext';
 import { getImageUrl } from '@/lib/imageUrl';
@@ -41,20 +41,30 @@ export default function AdminHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-white dark:bg-[#0B0F19] border-b border-slate-200 dark:border-slate-800 h-16 px-4 sm:px-6 flex items-center justify-between shadow-2xs transition-colors duration-150">
-      {/* Left: Brand Logo & Title */}
-      <Link href="/admin" className="flex items-center gap-3 group">
-        <Image
-          src={logoImg}
-          alt="Mundul Care Logo"
-          width={40}
-          height={40}
-          priority
-          className="w-10 h-10 object-contain group-hover:scale-105 transition-transform"
-        />
-        <span className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Mundul <span className="text-[#aa5588] dark:text-[#dd99bb]">Care</span>
-        </span>
-      </Link>
+      {/* Left: Mobile Drawer Trigger + Brand Logo & Title */}
+      <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event('mundulcare:toggle-admin-sidebar'))}
+          aria-label="Toggle Admin Navigation"
+          className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <Link href="/admin" className="flex items-center gap-3 group">
+          <Image
+            src={logoImg}
+            alt="Mundul Care Logo"
+            width={40}
+            height={40}
+            priority
+            className="w-10 h-10 object-contain group-hover:scale-105 transition-transform"
+          />
+          <span className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Mundul <span className="text-[#aa5588] dark:text-[#dd99bb]">Care</span>
+          </span>
+        </Link>
+      </div>
 
       {/* Right: Theme Switcher & Admin Profile */}
       <div className="flex items-center gap-3">
